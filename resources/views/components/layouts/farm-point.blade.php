@@ -22,6 +22,7 @@
     {{-- Navbar at the top of the sidebat --}}
     <x-layouts.farm-point.navbar/>
     <flux:spacer/>
+    <x-layouts.farm-point.navbar_admin/>
     {{-- Profile section on the bottom of the sidebar --}}
     <x-layouts.farm-point.profile/>
 </flux:sidebar>

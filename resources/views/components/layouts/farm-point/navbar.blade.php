@@ -20,13 +20,13 @@
             <flux:navlist.item icon="list-bullet" href="{{ route('home') }}">Shop</flux:navlist.item>
         </flux:navlist>
         {{-- only visible for site administartors --}}
-        @if (auth()->user()->admin)
-            <flux:separator variant="subtle"/>
-            <flux:navlist.group expandable heading="Admin">
-                <flux:navlist.item href="{{ route('admin.manage_users') }}">Manage Users</flux:navlist.item>
-                <flux:navlist.item href="{{ route('admin.manage_products') }}">Manage Products</flux:navlist.item>
-                <flux:navlist.item href="{{ route('admin.manage_warehouse') }}">Manage Warehouse</flux:navlist.item>
-            </flux:navlist.group>
-        @endif
+{{--        @if (auth()->user()->isAdmin)--}}
+{{--            <flux:separator variant="subtle"/>--}}
+{{--            <flux:navlist.group expandable heading="Admin">--}}
+{{--                <flux:navlist.item href="{{ route('home') }}">Manage Users</flux:navlist.item>--}}
+{{--                <flux:navlist.item href="{{ route('home') }}">Manage Products</flux:navlist.item>--}}
+{{--                <flux:navlist.item href="{{ route('home') }}">Manage Warehouse</flux:navlist.item>--}}
+{{--            </flux:navlist.group>--}}
+{{--        @endif--}}
     @endauth
 </div>
