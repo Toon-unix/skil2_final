@@ -80,6 +80,10 @@
                         </div>
 
                         <div class="flex items-center justify-end">
+                            <div>
+                                <div class="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">Prijs per artikel</div>
+                                <div class="mt-1 text-2xl font-black text-zinc-950 dark:text-white">EUR {{ number_format((float) ($product->displayPrice ?? $product->price), 2) }}</div>
+                            </div>
                             <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">Ready to order</span>
                         </div>
 
