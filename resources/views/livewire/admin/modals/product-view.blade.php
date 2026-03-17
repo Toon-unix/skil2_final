@@ -14,6 +14,16 @@
             </div>
 
             <div class="px-6 py-5 space-y-3 text-sm">
+                <div class="flex justify-center pb-2">
+                    <div class="h-28 w-28 overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-800">
+                        @if ($viewingProduct->image_url)
+                            <img src="{{ $viewingProduct->image_url }}" alt="{{ $viewingProduct->productType?->name ?? 'Product' }}" class="h-full w-full object-cover">
+                        @else
+                            <div class="flex h-full w-full items-center justify-center text-xs font-bold text-zinc-500 dark:text-zinc-400">No image</div>
+                        @endif
+                    </div>
+                </div>
+
                 <div class="flex justify-between gap-4">
                     <span class="text-zinc-400 dark:text-zinc-500 shrink-0">Type</span>
                     <span class="font-medium text-right">{{ $viewingProduct->productType?->name ?? '—' }}</span>

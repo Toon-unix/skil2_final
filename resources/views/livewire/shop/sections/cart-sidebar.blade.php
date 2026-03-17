@@ -1,9 +1,9 @@
 @if ($showCart)
-    <div class="fixed inset-0 z-[100]" wire:click="closeCart">
+    <div class="fixed inset-0 z-[300]" wire:click="closeCart">
         <div class="absolute inset-0 bg-zinc-900/50 backdrop-blur-[1px]"></div>
     </div>
 
-    <aside class="fixed inset-y-0 right-0 z-[110] w-full max-w-xl border-l border-zinc-200 bg-white shadow-2xl dark:border-zinc-700 dark:bg-zinc-900">
+    <aside class="fixed inset-y-0 right-0 z-[310] w-full max-w-xl border-l border-zinc-200 bg-white shadow-2xl dark:border-zinc-700 dark:bg-zinc-900">
         <div class="flex h-full flex-col">
             <div class="border-b border-zinc-200 p-5 dark:border-zinc-700">
                 <div class="flex items-center justify-between gap-3">
@@ -13,7 +13,7 @@
                     </div>
                     <button
                         type="button"
-                        wire:click="closeCart"
+                        wire:click.stop="closeCart"
                         class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 text-zinc-600 transition hover:border-zinc-500 hover:text-zinc-900 dark:border-zinc-600 dark:text-zinc-300 dark:hover:text-zinc-100"
                         aria-label="Close cart"
                     >
