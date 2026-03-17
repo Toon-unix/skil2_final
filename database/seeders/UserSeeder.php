@@ -9,6 +9,8 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
+        User::truncate();
+
         // Admin user
         User::create([
             'userName' => 'Admin',
