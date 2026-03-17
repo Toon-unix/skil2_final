@@ -38,4 +38,22 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+
+    public function withTwoFactor(): static
+    {
+        return $this->state(fn () => [
+            'two_factor_secret' => encrypt('test-two-factor-secret'),
+            'two_factor_recovery_codes' => encrypt(json_encode([
+                Str::random(10),
+                Str::random(10),
+                Str::random(10),
+                Str::random(10),
+                Str::random(10),
+                Str::random(10),
+                Str::random(10),
+                Str::random(10),
+            ], JSON_THROW_ON_ERROR)),
+            'two_factor_confirmed_at' => now(),
+        ]);
+    }
 }

@@ -64,7 +64,7 @@ test('two factor authentication disabled when confirmation abandoned between req
     $component->assertSet('twoFactorEnabled', false);
 
     $this->assertDatabaseHas('users', [
-        'id' => $user->id,
+        'userId' => $user->userId,
         'two_factor_secret' => null,
         'two_factor_recovery_codes' => null,
     ]);

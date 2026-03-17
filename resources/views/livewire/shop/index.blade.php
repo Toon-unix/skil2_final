@@ -1,4 +1,25 @@
-<section class="w-full space-y-6">
+<section class="mx-auto w-full max-w-[1400px] space-y-6 px-1 pb-8 shop-shell sm:px-2 lg:px-4">
+    @if (session('shop_success'))
+        <div class="shop-card success-banner rounded-[1.75rem] border border-emerald-200 p-5 dark:border-emerald-800/50">
+            <div class="flex items-start gap-4">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg">
+                    <flux:icon.check-circle class="h-6 w-6" />
+                </div>
+                <div>
+                    <div class="text-sm font-semibold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-300">Payment successful</div>
+                    <div class="mt-1 text-2xl font-black tracking-tight text-zinc-950 dark:text-white">Thank you for your order.</div>
+                    <div class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">{{ session('shop_success') }}</div>
+                </div>
+            </div>
+        </div>
+    @endif
+
+    @if (session('shop_error'))
+        <flux:callout color="rose" icon="x-circle">
+            {{ session('shop_error') }}
+        </flux:callout>
+    @endif
+
     @if ($successMessage)
         <flux:callout color="emerald" icon="check-circle">
             {{ $successMessage }}
@@ -11,117 +32,48 @@
         </flux:callout>
     @enderror
 
-    <div class="grid gap-4 md:grid-cols-2">
-        <flux:select wire:model.live="selectedWarehouseId" label="Warehouse">
-            <option value="">Kies een warehouse</option>
-            @foreach ($this->warehouses as $warehouse)
-                <option value="{{ $warehouse->wareHouseId }}">{{ $warehouse->name }}</option>
-            @endforeach
-        </flux:select>
-
-        <flux:select wire:model.live="selectedProductId" label="Product" :disabled="! $selectedWarehouseId">
-            <option value="">Kies een product</option>
-            @foreach ($this->products as $product)
-                <option value="{{ $product->productId }}">
-                    {{ $product->productType?->name ?? 'Onbekend type' }} - EUR {{ number_format($product->price, 2) }}
-                </option>
-            @endforeach
-        </flux:select>
-    </div>
-
-    @if ($selectedProductId)
-        <div class="space-y-3 rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
-            <flux:heading size="lg">Farmers voor geselecteerd product</flux:heading>
-
-            @if ($this->farmerOffers->isEmpty())
-                <flux:text>Geen farmers met beschikbare stock voor dit product.</flux:text>
-            @else
-                <div class="space-y-3">
-                    @foreach ($this->farmerOffers as $offer)
-                        <div class="grid gap-3 rounded-lg border border-zinc-200 p-3 md:grid-cols-5 md:items-end dark:border-zinc-700">
-                            <div>
-                                <flux:text class="font-semibold">{{ $offer['farmerName'] }}</flux:text>
-                                <flux:text size="sm" class="text-zinc-500 dark:text-zinc-400">
-                                    {{ $offer['farmName'] ?? 'Geen farm naam' }}
-                                </flux:text>
-                            </div>
-
-                            <div>
-                                <flux:text size="sm" class="text-zinc-500 dark:text-zinc-400">Beschikbaar</flux:text>
-                                <flux:text class="font-semibold">{{ $offer['availableStock'] }}</flux:text>
-                            </div>
-
-                            <div>
-                                <flux:text size="sm" class="text-zinc-500 dark:text-zinc-400">Eerste levering</flux:text>
-                                <flux:text class="font-semibold">
-                                    {{ $offer['earliestArrival'] ? \Illuminate\Support\Carbon::parse($offer['earliestArrival'])->format('d-m-Y H:i') : 'Onbekend' }}
-                                </flux:text>
-                            </div>
-
-                            <div>
-                                <flux:input
-                                    type="number"
-                                    min="1"
-                                    max="{{ $offer['availableStock'] }}"
-                                    wire:model.defer="quantities.{{ $offer['farmerId'] }}"
-                                    label="Aantal"
-                                />
-                            </div>
-
-                            <flux:button variant="primary" wire:click="addToCart({{ $offer['farmerId'] }})">
-                                Voeg toe
-                            </flux:button>
-                        </div>
-                    @endforeach
+    <div class="shop-card shop-topbar sticky top-0 z-20 rounded-[1.5rem] border border-zinc-200 px-4 py-3 backdrop-blur dark:border-zinc-700">
+        <div class="grid items-center gap-3 md:grid-cols-[1fr_auto_1fr]">
+            <div class="flex min-w-0 items-center gap-3">
+                <div class="shop-brand-mark flex h-11 w-11 items-center justify-center rounded-2xl text-sm font-black text-white shadow-lg">FP</div>
+                <div class="min-w-0">
+                    <p class="truncate text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500 dark:text-zinc-400">Premium farm commerce</p>
+                    <h2 class="truncate text-lg font-black tracking-tight text-zinc-950 dark:text-white">FarmPoint</h2>
                 </div>
-            @endif
-        </div>
-    @endif
+            </div>
 
-    <div class="space-y-3 rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
-        <div class="flex items-center justify-between">
-            <flux:heading size="lg">Winkelmandje</flux:heading>
-            <flux:text class="font-semibold">Totaal: EUR {{ number_format($this->cartTotal(), 2) }}</flux:text>
-        </div>
-
-        @if (empty($cart))
-            <flux:text>Je winkelmandje is leeg.</flux:text>
-        @else
-            <div class="overflow-x-auto">
-                <table class="min-w-full text-sm">
-                    <thead>
-                    <tr class="border-b border-zinc-200 text-left dark:border-zinc-700">
-                        <th class="py-2 pr-3">Product</th>
-                        <th class="py-2 pr-3">Farmer</th>
-                        <th class="py-2 pr-3">Prijs</th>
-                        <th class="py-2 pr-3">Aantal</th>
-                        <th class="py-2 pr-3">Subtotaal</th>
-                        <th class="py-2">Actie</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    @foreach ($cart as $key => $item)
-                        <tr class="border-b border-zinc-100 dark:border-zinc-800">
-                            <td class="py-2 pr-3">
-                                <div class="font-medium">{{ $item['productType'] ?? 'Onbekend product' }}</div>
-                                <div class="text-zinc-500 dark:text-zinc-400">{{ $item['productDescription'] ?? '' }}</div>
-                            </td>
-                            <td class="py-2 pr-3">{{ $item['farmerName'] }}</td>
-                            <td class="py-2 pr-3">EUR {{ number_format((float) $item['unitPrice'], 2) }}</td>
-                            <td class="py-2 pr-3">{{ $item['quantity'] }}</td>
-                            <td class="py-2 pr-3">EUR {{ number_format(((float) $item['unitPrice']) * ((int) $item['quantity']), 2) }}</td>
-                            <td class="py-2">
-                                <flux:button variant="ghost" wire:click="removeFromCart('{{ $key }}')">Verwijder</flux:button>
-                            </td>
-                        </tr>
-                    @endforeach
-                    </tbody>
-                </table>
+            <div class="hidden text-center md:block">
+                <div class="text-xl font-black tracking-tight text-zinc-950 dark:text-white">Marketplace</div>
+                <div class="text-xs text-zinc-500 dark:text-zinc-400">Warehouse to checkout in three steps</div>
             </div>
 
             <div class="flex justify-end">
-                <flux:button variant="primary" wire:click="checkout">Afrekenen</flux:button>
+                <button
+                    type="button"
+                    wire:click="toggleCart"
+                    class="cart-toggle-button relative inline-flex h-11 w-11 items-center justify-center rounded-full"
+                    aria-label="Open cart"
+                >
+                    <flux:icon.shopping-cart class="h-5 w-5" />
+                    @if ($this->cartItemCount() > 0)
+                        <span class="cart-badge absolute -right-1 -top-1 inline-flex min-h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-bold text-white">
+                            {{ $this->cartItemCount() }}
+                        </span>
+                    @endif
+                </button>
             </div>
+        </div>
+    </div>
+
+    <div class="space-y-6">
+        @if (! $selectedWarehouseId)
+            @include('livewire.shop.sections.warehouse-step')
+        @elseif (! $selectedProductId)
+            @include('livewire.shop.sections.product-step')
+        @else
+            @include('livewire.shop.sections.farmer-step')
         @endif
     </div>
+
+    @include('livewire.shop.sections.cart-sidebar')
 </section>

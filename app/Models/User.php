@@ -11,11 +11,12 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use Laravel\Cashier\Billable;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, TwoFactorAuthenticatable;
+    use Billable, HasFactory, Notifiable, TwoFactorAuthenticatable;
 
     protected $primaryKey = 'userId';
 
@@ -57,6 +58,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'isAdmin' => 'boolean',
             'isFarmer' => 'boolean',
+            'trial_ends_at' => 'datetime',
         ];
     }
 
@@ -83,6 +85,11 @@ class User extends Authenticatable
     public function setNameAttribute(string $value): void
     {
         $this->attributes['userName'] = $value;
+    }
+
+    public function getIdAttribute(): ?int
+    {
+        return $this->attributes['userId'] ?? null;
     }
 
     /**
