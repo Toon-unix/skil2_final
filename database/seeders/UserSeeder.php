@@ -9,11 +9,13 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
+        User::truncate();
+
         // Admin user
         User::create([
             'userName' => 'Admin',
             'email' => 'admin@example.com',
-            'password' => bcrypt('password'), // hash passwords!
+            'password' => bcrypt('password'),
             'isAdmin' => true,
             'isFarmer' => false,
             'phoneNumber' => '0123456789',
