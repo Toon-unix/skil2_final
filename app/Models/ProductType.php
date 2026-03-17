@@ -15,10 +15,13 @@ class ProductType extends Model
     protected $fillable = [
         'name',
         'description',
+        'image',
     ];
 
     public function products(): HasMany
     {
         return $this->hasMany(Product::class, 'productTypeId');
     }
+
+
 }
