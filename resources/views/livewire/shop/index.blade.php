@@ -32,7 +32,7 @@
         </flux:callout>
     @enderror
 
-    <div class="shop-card shop-topbar sticky top-0 z-[10] rounded-[1.5rem] border border-zinc-200 px-4 py-3 backdrop-blur dark:border-zinc-700">
+    <div class="shop-card shop-topbar sticky top-2 z-[260] rounded-[1.5rem] border border-zinc-200 px-4 py-3 backdrop-blur dark:border-zinc-700">
         <div class="grid items-center gap-3 md:grid-cols-[1fr_auto_1fr]">
             <div class="flex min-w-0 items-center gap-3">
                 <div class="shop-brand-mark flex h-11 w-11 items-center justify-center rounded-2xl text-sm font-black text-white shadow-lg">FP</div>
@@ -65,7 +65,7 @@
         </div>
     </div>
 
-    <div class="space-y-6">
+    <div class="relative z-[1] space-y-6">
         @if (! $selectedWarehouseId)
             @include('livewire.shop.sections.warehouse-step')
         @elseif (! $selectedProductId)

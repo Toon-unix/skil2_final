@@ -4,6 +4,7 @@ use App\Http\Controllers\ShopCheckoutController;
 use App\Livewire\Admin\FarmManage;
 use App\Livewire\Admin\ProductManage;
 use App\Livewire\Admin\UserManage;
+use App\Livewire\Admin\WarehouseOrders;
 use App\Livewire\Admin\WarehouseManage;
 use App\Livewire\Shop\Index as ShopIndex;
 use Illuminate\Support\Facades\Route;
@@ -31,6 +32,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/farms', FarmManage::class)->name('farms.index');
         Route::get('/products', ProductManage::class)->name('products.index');
         Route::get('/warehouses', WarehouseManage::class)->name('warehouses.index');
+        Route::get('/admin/warehouse-orders', WarehouseOrders::class)->name('admin.warehouse-orders');
     });
 
 });
