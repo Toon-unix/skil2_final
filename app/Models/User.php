@@ -27,6 +27,7 @@ class User extends Authenticatable
         'isAdmin',
         'isFarmer',
         'phoneNumber',
+        'userNameTelegram',
     ];
 
     /**

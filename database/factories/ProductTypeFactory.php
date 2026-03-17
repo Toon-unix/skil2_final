@@ -19,7 +19,8 @@ class ProductTypeFactory extends Factory
     {
         return [
             'name' => fake()->word(),
-            'description' => fake()->sentence()
+            'description' => fake()->sentence(),
+            'image' => fake()->imageUrl(640, 480),
         ];
     }
 }

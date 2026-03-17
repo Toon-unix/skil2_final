@@ -17,7 +17,6 @@ class FarmFactory extends Factory
         return [
             'name' => fake()->company(), // realistic farm/company name
             'description' => fake()->sentence(),
-            'image' => fake()->imageUrl(640, 480),
             // userId will be assigned in the seeder
         ];
     }
