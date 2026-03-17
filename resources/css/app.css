@@ -61,6 +61,378 @@ select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
 }
 
+.shop-shell {
+    background: #f8fafc;
+}
+
+.shop-grid {
+    align-items: start;
+}
+
+.shop-card {
+    box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.2);
+}
+
+.shop-choice-card {
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.shop-choice-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -20px rgba(15, 23, 42, 0.22);
+}
+
+.shop-farmer-card {
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.shop-farmer-card:hover {
+    box-shadow: 0 24px 50px -30px rgba(15, 23, 42, 0.25);
+}
+
+.shop-hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.shop-hero::after {
+    content: '';
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -40px;
+    top: -40px;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--color-emerald-300) 22%, transparent);
+    filter: blur(8px);
+    pointer-events: none;
+}
+
+.shop-panel {
+    background: color-mix(in oklab, white 92%, var(--color-zinc-100));
+}
+
+.shop-topbar {
+    background: white;
+    box-shadow: 0 8px 20px -16px rgba(15, 23, 42, 0.2);
+}
+
+.shop-brand-mark,
+.cart-badge,
+.shop-cta-button {
+    background: #059669;
+}
+
+.cart-toggle-button {
+    border: 1px solid color-mix(in oklab, var(--color-zinc-300) 75%, white);
+    background: color-mix(in oklab, white 92%, var(--color-zinc-100));
+    color: var(--color-zinc-800);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.cart-toggle-button:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 16px 30px -22px rgba(15, 23, 42, 0.45);
+    border-color: color-mix(in oklab, var(--color-emerald-400) 80%, white);
+}
+
+.success-banner {
+    background: #f0fdf4;
+}
+
+.warehouse-hero,
+.product-stage,
+.farmer-banner,
+.cart-drawer-hero {
+    position: relative;
+    background: white;
+}
+
+.warehouse-hero::after,
+.product-stage::after,
+.farmer-banner::after {
+    content: none;
+}
+
+.warehouse-stat-card,
+.warehouse-hero-panel,
+.cart-line-item {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    box-shadow: none;
+}
+
+.warehouse-card {
+    background: white;
+}
+
+.warehouse-card-icon {
+    background: #ecfdf5;
+    color: #0f766e;
+}
+
+.product-card {
+    background: white;
+}
+
+.product-showcase,
+.product-thumb,
+.product-banner-visual {
+    background: #f1f5f9;
+}
+
+.product-orb {
+    display: none;
+}
+
+.premium-farmer-row {
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.premium-farmer-row:hover {
+    transform: translateY(-3px);
+}
+
+.farmer-avatar {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.quantity-stepper {
+    display: inline-flex;
+    height: 44px;
+    width: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    border: 0;
+    background: color-mix(in oklab, white 94%, var(--color-zinc-100));
+    color: var(--color-zinc-800);
+    font-size: 1.25rem;
+    font-weight: 700;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.quantity-stepper:hover {
+    transform: scale(1.05);
+    background: color-mix(in oklab, var(--color-emerald-100) 70%, white);
+}
+
+.quantity-input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-zinc-900);
+    outline: none;
+}
+
+.quantity-input::-webkit-outer-spin-button,
+.quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.shop-cta-button,
+.shop-secondary-button,
+.cart-remove-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.85rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.shop-cta-button {
+    color: white;
+    box-shadow: 0 8px 18px -12px rgba(5, 150, 105, 0.55);
+}
+
+.shop-cta-button:hover,
+.shop-secondary-button:hover,
+.cart-remove-button:hover {
+    transform: translateY(-2px) scale(1.01);
+}
+
+.shop-secondary-button {
+    border: 1px solid color-mix(in oklab, var(--color-zinc-300) 75%, white);
+    background: color-mix(in oklab, white 94%, var(--color-zinc-100));
+    color: var(--color-zinc-800);
+}
+
+.cart-remove-button {
+    justify-content: center;
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    background: rgba(254, 242, 242, 0.9);
+    color: #dc2626;
+    padding-inline: 0.85rem;
+}
+
+.dark .shop-panel {
+    background: color-mix(in oklab, var(--color-zinc-900) 88%, black);
+}
+
+.dark .shop-shell {
+    background: #0a0a0a;
+}
+
+.dark .shop-topbar,
+.dark .warehouse-stat-card,
+.dark .warehouse-hero-panel,
+.dark .cart-line-item,
+.dark .warehouse-card,
+.dark .product-card,
+.dark .success-banner {
+    background: #111827;
+}
+
+.dark .warehouse-card-icon {
+    color: #99f6e4;
+}
+
+.dark .cart-toggle-button,
+.dark .shop-secondary-button {
+    border-color: color-mix(in oklab, var(--color-zinc-700) 80%, black);
+    background: color-mix(in oklab, var(--color-zinc-900) 90%, black);
+    color: var(--color-zinc-100);
+}
+
+.dark .quantity-stepper {
+    background: color-mix(in oklab, var(--color-zinc-800) 88%, black);
+    color: var(--color-zinc-100);
+}
+
+.dark .quantity-stepper:hover {
+    background: color-mix(in oklab, var(--color-emerald-950) 80%, black);
+}
+
+.dark .quantity-input {
+    color: white;
+}
+
+.dark .cart-remove-button {
+    border-color: rgba(248, 113, 113, 0.25);
+    background: rgba(127, 29, 29, 0.25);
+    color: #fca5a5;
+}
+
+.market-chip {
+    border-radius: 9999px;
+    border: 1px solid color-mix(in oklab, var(--color-zinc-300) 75%, white);
+    background: color-mix(in oklab, white 92%, var(--color-zinc-100));
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-zinc-700);
+}
+
+.market-chip-active {
+    border-color: color-mix(in oklab, var(--color-cyan-500) 75%, white);
+    background: color-mix(in oklab, var(--color-cyan-100) 60%, white);
+    color: color-mix(in oklab, var(--color-cyan-800) 80%, black);
+}
+
+.product-tile {
+    position: relative;
+}
+
+.product-tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+    pointer-events: none;
+    border: 1px solid transparent;
+}
+
+.product-tile:hover::before {
+    border-color: color-mix(in oklab, var(--color-cyan-400) 35%, transparent);
+}
+
+.product-media {
+    height: 100px;
+}
+
+.dark .market-chip {
+    border-color: color-mix(in oklab, var(--color-zinc-700) 80%, black);
+    background: color-mix(in oklab, var(--color-zinc-900) 88%, black);
+    color: var(--color-zinc-200);
+}
+
+.dark .market-chip-active {
+    border-color: color-mix(in oklab, var(--color-cyan-400) 70%, black);
+    background: color-mix(in oklab, var(--color-cyan-950) 70%, black);
+    color: color-mix(in oklab, var(--color-cyan-200) 85%, white);
+}
+
+.market-toolbar {
+    background: color-mix(in oklab, white 95%, var(--color-zinc-100));
+}
+
+.market-pill {
+    border-radius: 9999px;
+    border: 1px solid color-mix(in oklab, var(--color-zinc-300) 75%, white);
+    background: color-mix(in oklab, white 94%, var(--color-zinc-100));
+    padding: 0.3rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-zinc-700);
+    transition: all 0.2s ease;
+}
+
+.market-pill:hover {
+    border-color: color-mix(in oklab, var(--color-cyan-400) 65%, white);
+    transform: translateY(-1px);
+}
+
+.market-pill-active {
+    border-color: color-mix(in oklab, var(--color-cyan-500) 75%, white);
+    background: color-mix(in oklab, var(--color-cyan-100) 65%, white);
+    color: color-mix(in oklab, var(--color-cyan-800) 85%, black);
+}
+
+.dark .market-toolbar {
+    background: color-mix(in oklab, var(--color-zinc-900) 90%, black);
+}
+
+.dark .market-pill {
+    border-color: color-mix(in oklab, var(--color-zinc-700) 80%, black);
+    background: color-mix(in oklab, var(--color-zinc-900) 88%, black);
+    color: var(--color-zinc-200);
+}
+
+.dark .market-pill-active {
+    border-color: color-mix(in oklab, var(--color-cyan-400) 70%, black);
+    background: color-mix(in oklab, var(--color-cyan-950) 70%, black);
+    color: color-mix(in oklab, var(--color-cyan-200) 85%, white);
+}
+
+@media (max-width: 1024px) {
+    .shop-card {
+        box-shadow: 0 8px 18px -16px rgba(15, 23, 42, 0.4);
+    }
+
+    .shop-topbar {
+        top: 0.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .shop-cta-button,
+    .shop-secondary-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .cart-remove-button {
+        padding-inline: 0.7rem;
+    }
+}
+
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
