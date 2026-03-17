@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureAdminUser;
 use App\Http\Middleware\EnsureClientUser;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -14,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'client' => EnsureClientUser::class,
+            'admin'  => EnsureAdminUser::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

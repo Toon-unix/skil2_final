@@ -1,12 +1,4 @@
 <div>
-    <div class="flex items-center justify-between mb-6">
-        <h1 class="text-2xl font-bold">Products</h1>
-        <button wire:click="openCreate"
-                class="px-4 py-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-lg text-sm font-medium hover:opacity-90 transition">
-            + Add Product
-        </button>
-    </div>
-
     <div class="mb-4 flex items-center gap-3">
         <input wire:model.live.debounce.300ms="search" type="text" placeholder="Search by type, warehouse or description…"
                class="w-full sm:w-80 px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400" />
@@ -16,6 +8,10 @@
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
             </svg>
         </div>
+        <button wire:click="openCreate"
+                class="ml-auto px-4 py-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-lg text-sm font-medium hover:opacity-90 transition whitespace-nowrap">
+            + Add Product
+        </button>
     </div>
 
     <div class="rounded-xl border border-zinc-200 dark:border-zinc-700 overflow-hidden">

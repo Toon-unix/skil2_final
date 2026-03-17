@@ -15,10 +15,11 @@ class UserSeeder extends Seeder
         User::create([
             'userName' => 'Admin',
             'email' => 'admin@example.com',
-            'password' => bcrypt('password'), // hash passwords!
+            'password' => bcrypt('password'),
             'isAdmin' => true,
             'isFarmer' => false,
             'phoneNumber' => '0123456789',
+            'email_verified_at' => now(),
         ]);
 
         // Seller / Farmer user
@@ -29,6 +30,7 @@ class UserSeeder extends Seeder
             'isAdmin' => false,
             'isFarmer' => true,
             'phoneNumber' => '0123456788',
+            'email_verified_at' => now(),
         ]);
 
         // Normal users (not admin and not seller)
