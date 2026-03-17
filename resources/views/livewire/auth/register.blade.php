@@ -17,6 +17,7 @@
                 autofocus
                 autocomplete="name"
                 :placeholder="__('Full name')"
+                label:class="text-white"
             />
 
             <!-- Email Address -->
@@ -28,6 +29,7 @@
                 required
                 autocomplete="email"
                 placeholder="email@example.com"
+                label:class="text-white"
             />
 
 {{--            Telephone input--}}
@@ -39,6 +41,7 @@
                 required
                 autocomplete="tel"
                 :placeholder="__('Telephone number')"
+                label:class="text-white"
             />
 
 
@@ -51,6 +54,7 @@
                 autocomplete="new-password"
                 :placeholder="__('Password')"
                 viewable
+                label:class="text-white"
             />
 
             <!-- Confirm Password -->
@@ -62,6 +66,7 @@
                 autocomplete="new-password"
                 :placeholder="__('Confirm password')"
                 viewable
+                label:class="text-white"
             />
 
             <div class="flex items-center justify-end">
@@ -71,7 +76,7 @@
             </div>
         </form>
 
-        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
+        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-white">
             <span>{{ __('Already have an account?') }}</span>
             <flux:link :href="route('login')" wire:navigate>{{ __('Log in') }}</flux:link>
         </div>

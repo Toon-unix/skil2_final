@@ -9,11 +9,13 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
+        User::truncate();
+
         // Admin user
         User::create([
             'userName' => 'Admin',
             'email' => 'admin@example.com',
-            'password' => bcrypt('password'), // hash passwords!
+            'password' => bcrypt('password'),
             'isAdmin' => true,
             'isFarmer' => false,
             'phoneNumber' => '0123456789',
@@ -23,12 +25,12 @@ class UserSeeder extends Seeder
         // Seller / Farmer user
         User::create([
             'userName' => 'Seller',
-            'email' => 'seller@example.com',
-            'password' => bcrypt('password'),
+            'email' => null,
+            'password' => null,
             'isAdmin' => false,
             'isFarmer' => true,
-            'phoneNumber' => '0123456788',
-            'userNameTelegram' => 'random2',
+            'phoneNumber' => null,
+            'userNameTelegram' => 'MauritsGroen',
         ]);
 
         User::create([
@@ -42,15 +44,18 @@ class UserSeeder extends Seeder
         ]);
 
         // Normal users (not admin and not seller)
-        User::factory(15)->create([
+        User::factory(2)->create([
             'isAdmin' => false,
             'isFarmer' => false,
         ]);
 
         // Random farmers
-        User::factory(5)->create([
+        User::factory(2)->create([
+            'email' => null,
+            'password' => null,
             'isAdmin' => false,
             'isFarmer' => true,
+            'phoneNumber' => null,
         ]);
     }
 }

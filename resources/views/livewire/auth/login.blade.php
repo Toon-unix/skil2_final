@@ -18,6 +18,7 @@
                 autofocus
                 autocomplete="email"
                 placeholder="email@example.com"
+                label:class="text-white"
             />
 
             <!-- Password -->
@@ -30,6 +31,7 @@
                     autocomplete="current-password"
                     :placeholder="__('Password')"
                     viewable
+                    label:class="text-white"
                 />
 
                 @if (Route::has('password.request'))
@@ -40,7 +42,15 @@
             </div>
 
             <!-- Remember Me -->
-            <flux:checkbox name="remember" :label="__('Remember me')" :checked="old('remember')" />
+
+
+            <flux:checkbox
+                name="remember"
+                :label="__('Remember me')"
+                :checked="old('remember')"
+                class="!text-white"
+            />
+
 
             <div class="flex items-center justify-end">
                 <flux:button variant="primary" type="submit" class="w-full" data-test="login-button">
@@ -50,7 +60,7 @@
         </form>
 
         @if (Route::has('register'))
-            <div class="space-x-1 text-sm text-center rtl:space-x-reverse text-zinc-600 dark:text-zinc-400">
+            <div class="space-x-1 text-sm text-center rtl:space-x-reverse text-white">
                 <span>{{ __('Don\'t have an account?') }}</span>
                 <flux:link :href="route('register')" wire:navigate>{{ __('Sign up') }}</flux:link>
             </div>
