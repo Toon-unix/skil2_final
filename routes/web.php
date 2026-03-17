@@ -4,12 +4,18 @@ use App\Livewire\FarmManage;
 use App\Livewire\ProductManage;
 use App\Livewire\UserManage;
 use App\Livewire\WarehouseManage;
+use App\Livewire\Shop\Index as ShopIndex;
+
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
+
+    Route::livewire('shop', ShopIndex::class)
+        ->middleware('client')
+        ->name('shop.index');
 });
 
 Route::get('/users', UserManage::class)->name('users.index');

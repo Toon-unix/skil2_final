@@ -1,4 +1,4 @@
-<x-layouts::auth :title="__('Register')">
+<x-layouts.auth :title="__('Register')">
     <div class="flex flex-col gap-6">
         <x-auth-header :title="__('Create an account')" :description="__('Enter your details below to create your account')" />
 
@@ -29,6 +29,18 @@
                 autocomplete="email"
                 placeholder="email@example.com"
             />
+
+{{--            Telephone input--}}
+            <flux:input
+                name="telephone"
+                :label="__('Telephone')"
+                :value="old('telephone')"
+                type="tel"
+                required
+                autocomplete="tel"
+                :placeholder="__('Telephone number')"
+            />
+
 
             <!-- Password -->
             <flux:input
@@ -64,4 +76,4 @@
             <flux:link :href="route('login')" wire:navigate>{{ __('Log in') }}</flux:link>
         </div>
     </div>
-</x-layouts::auth>
+</x-layouts.auth>
