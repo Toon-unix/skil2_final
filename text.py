@@ -10,7 +10,7 @@ from aiogram.filters import Command
 from aiogram.types import Message, BotCommand
 import aiohttp
  
-TOKEN = "8649258660:AAHN7wrDugfgfPG_2SSfgVXK2VimMj7a9Es"
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 API_BASE_URL = os.getenv("API_BASE_URL", "http://localhost").rstrip("/")
 PRODUCT_TYPES_URL = os.getenv("PRODUCT_TYPES_URL", f"{API_BASE_URL}/api/telegram/product-types")
 BUY_ORDER_URL = os.getenv("BUY_ORDER_URL", f"{API_BASE_URL}/api/telegram/buy-orders")
@@ -361,6 +361,9 @@ async def set_main_menu(bot: Bot):
     await bot.set_my_commands(commands)
  
 async def main():
+    if not TOKEN:
+        raise RuntimeError("TELEGRAM_BOT_TOKEN is not set")
+
     bot = Bot(token=TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     await set_main_menu(bot)
  
