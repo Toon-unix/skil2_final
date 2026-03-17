@@ -27,7 +27,7 @@ class UserFactory extends Factory
             'isFarmer' => false,
 
             'phoneNumber' => fake()->phoneNumber(),
-            'userNameTelegram' => fake()->name(),
+            'userNameTelegram' => fake()->boolean(70) ? '@' . fake()->userName() : null,
 
             'remember_token' => Str::random(10),
         ];

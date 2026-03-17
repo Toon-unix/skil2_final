@@ -1,11 +1,11 @@
 <?php
 
-use App\Livewire\FarmManage;
-use App\Livewire\ProductManage;
-use App\Livewire\UserManage;
-use App\Livewire\WarehouseManage;
-use App\Livewire\Shop\Index as ShopIndex;
 use App\Http\Controllers\ShopCheckoutController;
+use App\Livewire\Admin\FarmManage;
+use App\Livewire\Admin\ProductManage;
+use App\Livewire\Admin\UserManage;
+use App\Livewire\Admin\WarehouseManage;
+use App\Livewire\Shop\Index as ShopIndex;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
@@ -16,7 +16,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::livewire('shop', ShopIndex::class)
         ->middleware('client')
         ->name('shop.index');
-  
+
     Route::get('shop/checkout/success/{pendingId}', [ShopCheckoutController::class, 'success'])
         ->middleware('client')
         ->name('shop.checkout.success');
@@ -24,15 +24,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('shop/checkout/cancel/{pendingId}', [ShopCheckoutController::class, 'cancel'])
         ->middleware('client')
         ->name('shop.checkout.cancel');
-  
-  
+
+
     Route::middleware(['admin'])->group(function () {
         Route::get('/users', UserManage::class)->name('users.index');
         Route::get('/farms', FarmManage::class)->name('farms.index');
         Route::get('/products', ProductManage::class)->name('products.index');
         Route::get('/warehouses', WarehouseManage::class)->name('warehouses.index');
     });
- 
+
 });
 
 
