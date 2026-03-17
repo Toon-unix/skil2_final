@@ -4,7 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Product;
 use App\Models\ProductType;
-use App\Models\Warehouse;
+use App\Models\WareHouse;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -19,11 +19,13 @@ class ProductFactory extends Factory
      */
     public function definition(): array
     {
+        $faker = \Faker\Factory::create();
+
         return [
-            'price' => fake()->randomFloat(2, 5, 40),
-            'description' => fake()->sentence(),
-            'dateBoughtIn' => fake()->dateTime(),
-            'expiryDate' => fake()->dateTimeBetween('+1 month', '+1 year'),
+            'price' => $faker->randomFloat(2, 5, 40),
+            'description' => $faker->sentence(),
+            'dateBoughtIn' => $faker->dateTime(),
+            'expiryDate' => $faker->dateTimeBetween('+1 month', '+1 year'),
             'productTypeId' => random_int(1,8),
             'wareHouseId' => random_int(1,2),
         ];

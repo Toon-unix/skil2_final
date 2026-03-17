@@ -17,10 +17,15 @@ class FarmSeeder extends Seeder
             return;
         }
 
-        // Make 15 farms, assign a random farmer
-        Farm::factory(15)->make()->each(function ($farm) use ($farmers) {
-            $farm->userId = $farmers->random()->userId; // ✅ use userId from users table
-            $farm->save();
-        });
+        Farm::query()->delete();
+
+        for ($i = 1; $i <= 15; $i++) {
+            Farm::create([
+                'name' => 'Farm ' . $i,
+                'description' => 'Seeded farm #' . $i,
+                'userId' => $farmers->random()->userId,
+                'image' => '/storage/pictures/farm.jpg',
+            ]);
+        }
     }
 }

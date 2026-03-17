@@ -4,7 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Models\User;
 use App\Models\UserProduct;
-use App\Models\Warehouse;
+use App\Models\WareHouse;
 use Livewire\Component;
 
 class Dashboard extends Component
@@ -21,7 +21,7 @@ class Dashboard extends Component
             ->whereNull('purchaseDate')
             ->count();
 
-        $warehouseCount = Warehouse::count();
+        $warehouseCount = WareHouse::count();
 
         $adminCount  = User::where('isAdmin', true)->count();
         $farmerCount = User::where('isFarmer', true)->where('isAdmin', false)->count();

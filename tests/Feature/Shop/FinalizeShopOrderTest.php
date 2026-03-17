@@ -5,7 +5,7 @@ use App\Models\Product;
 use App\Models\ProductType;
 use App\Models\User;
 use App\Models\UserProduct;
-use App\Models\Warehouse;
+use App\Models\WareHouse;
 use Illuminate\Validation\ValidationException;
 
 test('finalize shop order supports same product type from different farmers', function () {
@@ -24,7 +24,7 @@ test('finalize shop order supports same product type from different farmers', fu
         'isFarmer' => true,
     ]);
 
-    $warehouse = Warehouse::query()->create([
+    $warehouse = WareHouse::query()->create([
         'name' => 'Main Warehouse',
         'location' => 'A1',
     ]);
@@ -113,7 +113,7 @@ test('finalize shop order fails when stock is insufficient', function () {
         'isFarmer' => true,
     ]);
 
-    $warehouse = Warehouse::query()->create([
+    $warehouse = WareHouse::query()->create([
         'name' => 'Overflow Warehouse',
         'location' => 'B2',
     ]);

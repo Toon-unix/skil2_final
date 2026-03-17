@@ -1,0 +1,52 @@
+services:
+  app:
+    container_name: farmpoint
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: docks1337/farmpoint:latest
+    ports:
+      - "80:80"
+    env_file:
+      - .env.docker
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    container_name: farmpoint-db
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: farmpoint
+      MYSQL_USER: farmpoint
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: rootsecret
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data_mysql8:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootsecret"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  bot:
+    container_name: farmpoint-bot
+    image: docks1337/farmpoint-bot:latest
+    env_file:
+      - .env.docker
+    environment:
+      PRODUCT_TYPES_URL: http://app/api/telegram/product-types
+      BUY_ORDER_URL: http://app/api/telegram/buy-orders
+    depends_on:
+      app:
+        condition: service_started
+    restart: unless-stopped
+    profiles:
+      - bot
+
+volumes:
+  db_data_mysql8:

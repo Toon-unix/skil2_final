@@ -75,7 +75,7 @@
 
             <div class="bg-green-600 h-80 rounded-2xl flex items-center justify-center shadow-inner overflow-hidden">
                 <img
-                    src="{{ asset('pictures/farm.jpg') }}"
+                    src="{{ asset('storage/pictures/farm.jpg') }}"
                     alt="Farm illustration"
                     class="w-full h-full object-cover"
                 >

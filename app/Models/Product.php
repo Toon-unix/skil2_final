@@ -76,7 +76,7 @@ class Product extends Model
 
     public function warehouse(): BelongsTo
     {
-        return $this->belongsTo(Warehouse::class, 'wareHouseId');
+        return $this->belongsTo(WareHouse::class, 'wareHouseId');
     }
 
     public function userProducts(): HasMany

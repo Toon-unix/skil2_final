@@ -5,7 +5,7 @@ use App\Models\Product;
 use App\Models\ProductType;
 use App\Models\User;
 use App\Models\UserProduct;
-use App\Models\Warehouse;
+use App\Models\WareHouse;
 use Livewire\Livewire;
 
 test('client can add same product type from different farmers', function () {
@@ -24,7 +24,7 @@ test('client can add same product type from different farmers', function () {
         'isFarmer' => true,
     ]);
 
-    $warehouse = Warehouse::query()->create([
+    $warehouse = WareHouse::query()->create([
         'name' => 'Central',
         'location' => 'Zone C',
     ]);

@@ -16,6 +16,7 @@ class Farm extends Model
         'name',
         'description',
         'userId',
+        'image',
     ];
 
     public function user(): BelongsTo

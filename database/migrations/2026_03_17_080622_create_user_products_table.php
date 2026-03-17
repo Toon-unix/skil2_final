@@ -21,8 +21,7 @@ return new class extends Migration
 
             $table->foreignId('productId')
                 ->nullable()
-                ->constrained('products', 'productId')
-                ->nullOnDelete();
+                ->index();
 
             $table->timestamps();
         });

@@ -19,9 +19,11 @@ class UserProductFactory extends Factory
      */
     public function definition(): array
     {
+        $faker = \Faker\Factory::create();
+
         return [
-            'purchaseDate' => fake()->date(),
-            'isPurchase' => fake()->boolean(),
+            'purchaseDate' => $faker->date(),
+            'isPurchase' => $faker->boolean(),
             'userId' => User::factory(),
             'productId' => Product::factory(),
         ];

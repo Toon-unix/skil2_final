@@ -2,7 +2,7 @@
 
 namespace App\Livewire\Admin;
 
-use App\Models\Warehouse;
+use App\Models\WareHouse;
 use Livewire\Component;
 
 class WarehouseManage extends Component
@@ -55,7 +55,7 @@ class WarehouseManage extends Component
     public function deleteFromView(): void
     {
         if ($this->viewingId) {
-            Warehouse::findOrFail($this->viewingId)->delete();
+            WareHouse::findOrFail($this->viewingId)->delete();
             $this->closeViewModal();
         }
     }
@@ -68,7 +68,7 @@ class WarehouseManage extends Component
 
     public function openEdit(int $id): void
     {
-        $warehouse = Warehouse::findOrFail($id);
+        $warehouse = WareHouse::findOrFail($id);
         $this->editingId = $id;
         $this->name = $warehouse->name;
         $this->description = $warehouse->description ?? '';
@@ -91,8 +91,8 @@ class WarehouseManage extends Component
         ];
 
         $this->editingId
-            ? Warehouse::findOrFail($this->editingId)->update($payload)
-            : Warehouse::create($payload);
+            ? WareHouse::findOrFail($this->editingId)->update($payload)
+            : WareHouse::create($payload);
 
         $this->closeModal();
     }
@@ -105,7 +105,7 @@ class WarehouseManage extends Component
 
     public function delete(int $id): void
     {
-        Warehouse::findOrFail($id)->delete();
+        WareHouse::findOrFail($id)->delete();
     }
 
     private function resetForm(): void
@@ -117,14 +117,14 @@ class WarehouseManage extends Component
 
     public function render()
     {
-        $query = Warehouse::where(function ($q) {
+        $query = WareHouse::where(function ($q) {
             $q->where('name', 'like', "%{$this->search}%")
               ->orWhere('location', 'like', "%{$this->search}%");
         })->orderBy($this->sortBy, $this->sortDir);
 
         $total = $query->count();
         $warehouses = $query->take($this->perPage)->get();
-        $viewingWarehouse = $this->viewingId ? Warehouse::with('products.productType')->find($this->viewingId) : null;
+        $viewingWarehouse = $this->viewingId ? WareHouse::with('products.productType')->find($this->viewingId) : null;
 
         return view('livewire.admin.warehouse-manage', [
             'warehouses'       => $warehouses,

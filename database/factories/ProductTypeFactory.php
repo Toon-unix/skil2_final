@@ -17,10 +17,12 @@ class ProductTypeFactory extends Factory
      */
     public function definition(): array
     {
+        $faker = \Faker\Factory::create();
+
         return [
-            'name' => fake()->word(),
-            'description' => fake()->sentence(),
-            'image' => fake()->imageUrl(640, 480),
+            'name' => $faker->word(),
+            'description' => $faker->sentence(),
+            'image' => $faker->imageUrl(640, 480),
         ];
     }
 }

@@ -4,7 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Models\Product;
 use App\Models\ProductType;
-use App\Models\Warehouse;
+use App\Models\WareHouse;
 use Livewire\Component;
 
 class ProductManage extends Component
@@ -162,7 +162,7 @@ class ProductManage extends Component
             'products'       => $products,
             'hasMore'        => $total > $this->perPage,
             'productTypes'   => ProductType::orderBy('name')->get(),
-            'warehouses'     => Warehouse::orderBy('name')->get(),
+            'warehouses'     => WareHouse::orderBy('name')->get(),
             'viewingProduct' => $viewingProduct,
         ])->layout('layouts.app', ['title' => 'Products']);
     }

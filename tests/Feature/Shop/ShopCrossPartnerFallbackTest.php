@@ -5,7 +5,7 @@ use App\Models\Product;
 use App\Models\ProductType;
 use App\Models\User;
 use App\Models\UserProduct;
-use App\Models\Warehouse;
+use App\Models\WareHouse;
 use Livewire\Livewire;
 
 test('can still add from another farmer when selected product stock is gone', function () {
@@ -24,7 +24,7 @@ test('can still add from another farmer when selected product stock is gone', fu
         'isFarmer' => true,
     ]);
 
-    $warehouse = Warehouse::query()->create([
+    $warehouse = WareHouse::query()->create([
         'name' => 'Partner Warehouse',
         'location' => 'W-2',
     ]);

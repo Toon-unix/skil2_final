@@ -19,12 +19,10 @@ return new class extends Migration
             $table->date('expiryDate')->nullable();
 
             $table->foreignId('productTypeId')
-                ->constrained('product_types', 'productTypeId')
-                ->restrictOnDelete();
+                ->index();
 
             $table->foreignId('wareHouseId')
-                ->constrained('warehouses', 'wareHouseId')
-                ->cascadeOnDelete();
+                ->index();
 
             $table->timestamps();
         });

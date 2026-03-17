@@ -17,10 +17,12 @@ class WareHouseFactory extends Factory
      */
     public function definition(): array
     {
+        $faker = \Faker\Factory::create();
+
         return [
-            'name' => fake()->company(),
-            'description' => fake()->sentence(),
-            'location' => fake()->city(),
+            'name' => $faker->company(),
+            'description' => $faker->sentence(),
+            'location' => $faker->city(),
         ];
     }
 }

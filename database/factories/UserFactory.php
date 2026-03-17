@@ -16,9 +16,11 @@ class UserFactory extends Factory
 
     public function definition(): array
     {
+        $faker = \Faker\Factory::create();
+
         return [
-            'userName' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
+            'userName' => $faker->name(),
+            'email' => $faker->unique()->safeEmail(),
             'email_verified_at' => now(),
 
             'password' => static::$password ??= Hash::make('password'),
@@ -26,8 +28,8 @@ class UserFactory extends Factory
             'isAdmin' => false,
             'isFarmer' => false,
 
-            'phoneNumber' => fake()->phoneNumber(),
-            'userNameTelegram' => fake()->boolean(70) ? '@' . fake()->userName() : null,
+            'phoneNumber' => $faker->phoneNumber(),
+            'userNameTelegram' => $faker->boolean(70) ? '@' . $faker->userName() : null,
 
             'remember_token' => Str::random(10),
         ];

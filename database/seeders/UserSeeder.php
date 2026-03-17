@@ -9,7 +9,7 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        User::truncate();
+        User::query()->delete();
 
         // Admin user
         User::create([
@@ -43,19 +43,44 @@ class UserSeeder extends Seeder
             'userNameTelegram' => null,
         ]);
 
-        // Normal users (not admin and not seller)
-        User::factory(2)->create([
+        User::create([
+            'userName' => 'Buyer One',
+            'email' => 'buyer1@example.com',
+            'password' => bcrypt('password'),
             'isAdmin' => false,
             'isFarmer' => false,
+            'phoneNumber' => '0123456701',
+            'userNameTelegram' => null,
         ]);
 
-        // Random farmers
-        User::factory(2)->create([
+        User::create([
+            'userName' => 'Buyer Two',
+            'email' => 'buyer2@example.com',
+            'password' => bcrypt('password'),
+            'isAdmin' => false,
+            'isFarmer' => false,
+            'phoneNumber' => '0123456702',
+            'userNameTelegram' => null,
+        ]);
+
+        User::create([
+            'userName' => 'Farmer One',
             'email' => null,
             'password' => null,
             'isAdmin' => false,
             'isFarmer' => true,
             'phoneNumber' => null,
+            'userNameTelegram' => '@farmer_one',
+        ]);
+
+        User::create([
+            'userName' => 'Farmer Two',
+            'email' => null,
+            'password' => null,
+            'isAdmin' => false,
+            'isFarmer' => true,
+            'phoneNumber' => null,
+            'userNameTelegram' => '@farmer_two',
         ]);
     }
 }

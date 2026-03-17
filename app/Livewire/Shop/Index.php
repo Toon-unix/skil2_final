@@ -5,7 +5,7 @@ namespace App\Livewire\Shop;
 use App\Models\Product;
 use App\Models\ProductType;
 use App\Models\UserProduct;
-use App\Models\Warehouse;
+use App\Models\WareHouse;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -225,7 +225,7 @@ class Index extends Component
     #[Computed]
     public function warehouses(): EloquentCollection
     {
-        $query = Warehouse::query()
+        $query = WareHouse::query()
             ->whereHas('products', function ($productQuery): void {
                 $productQuery->whereHas('userProducts', function ($offerQuery): void {
                     $offerQuery->where('isPurchase', false)
@@ -340,7 +340,7 @@ class Index extends Component
             return null;
         }
 
-        return Warehouse::query()
+        return WareHouse::query()
             ->whereKey($this->selectedWarehouseId)
             ->whereHas('products', function ($productQuery): void {
                 $productQuery->whereHas('userProducts', function ($offerQuery): void {

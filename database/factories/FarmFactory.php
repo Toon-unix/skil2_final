@@ -14,9 +14,11 @@ class FarmFactory extends Factory
 
     public function definition(): array
     {
+        $faker = \Faker\Factory::create();
+
         return [
-            'name' => fake()->company(), // realistic farm/company name
-            'description' => fake()->sentence(),
+            'name' => $faker->company(), // realistic farm/company name
+            'description' => $faker->sentence(),
             // userId will be assigned in the seeder
         ];
     }
