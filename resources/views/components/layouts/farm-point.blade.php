@@ -13,7 +13,7 @@
 <body class="min-h-screen bg-white antialiased dark:bg-zinc-900 dark:text-white">
 {{-- Sidebar section --}}
 <flux:sidebar sticky collapsible="mobile"
-              class="bg-zinc-50/80 dark:bg-zinc-900/80 border-r border-zinc-200 dark:border-zinc-700 backdrop-blur-xs">
+              class="z-[200] bg-zinc-50/80 dark:bg-zinc-900/80 border-r border-zinc-200 dark:border-zinc-700 backdrop-blur-xs">
     <flux:sidebar.toggle class="lg:hidden" icon="x-mark"/>
     <a href="{{ route('home') }}" class="mr-5 flex items-center space-x-2">
         <x-app-logo class="size-8" href="#"></x-app-logo>
@@ -33,7 +33,7 @@
 </flux:header>
 
 {{-- Main section --}}
-<flux:main class="max-w-[1600px]">
+<flux:main class="relative z-0 max-w-[1600px]">
     <div class="flex items-center justify-between h-10">
         <flux:heading size="xl" level="1">{{ $title ?? "Welcome to the Vinyl Shop" }}</flux:heading>
         <x-layouts.farm-point.toggle_mode/>
@@ -41,9 +41,6 @@
     <flux:separator variant="subtle" class="mt-2 mb-4"/>
     {{ $slot }}
 </flux:main>
-
-{{-- Info section --}}
-<x-layouts.farm-point.info/>
 
 @fluxScripts
 @stack('scripts')

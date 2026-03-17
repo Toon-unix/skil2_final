@@ -51,7 +51,16 @@
                             x-bind:class="deleting ? 'opacity-0 scale-95' : 'opacity-100 scale-100'"
                             class="hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-all duration-300 cursor-pointer">
                             <td class="px-4 py-3 font-medium truncate">
-                                {{ $product->productType?->name ?? '—' }}
+                                <div class="flex items-center gap-3">
+                                    <div class="h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-800">
+                                        @if ($product->image_url)
+                                            <img src="{{ $product->image_url }}" alt="{{ $product->productType?->name ?? 'Product' }}" class="h-full w-full object-cover">
+                                        @else
+                                            <div class="flex h-full w-full items-center justify-center text-[10px] font-bold text-zinc-500 dark:text-zinc-400">IMG</div>
+                                        @endif
+                                    </div>
+                                    <span class="truncate">{{ $product->productType?->name ?? '—' }}</span>
+                                </div>
                                 <div class="sm:hidden text-xs text-zinc-400 mt-0.5 truncate">{{ $product->warehouse?->name ?? '—' }}</div>
                             </td>
                             <td class="px-4 py-3 truncate">€{{ number_format($product->price, 2) }}</td>

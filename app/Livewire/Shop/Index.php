@@ -9,6 +9,7 @@ use App\Models\Warehouse;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -59,7 +60,7 @@ class Index extends Component
 
     public function mount(): void
     {
-        $this->cart = $this->storedCart();
+        $this->cart = $this->mergeCartLines($this->storedCart());
 
         if (session()->has('shop_success')) {
             $this->clearCartState();
@@ -71,6 +72,9 @@ class Index extends Component
 
     public function hydrate(): void
     {
+        $this->normalizeSelections();
+        $this->cart = $this->mergeCartLines($this->cart);
+
         if (! empty($this->cart)) {
             $this->synchronizeCartWithStock(false);
         }
@@ -121,6 +125,14 @@ class Index extends Component
     }
 
     public function applyProductSearch(): void
+    {
+        $this->appliedProductSearch = trim($this->productSearch);
+        $this->selectedProductId = null;
+        $this->quantities = [];
+        $this->expandedFarmerInfo = [];
+    }
+
+    public function updatedProductSearch(): void
     {
         $this->appliedProductSearch = trim($this->productSearch);
         $this->selectedProductId = null;
@@ -282,7 +294,22 @@ class Index extends Component
                 ->orderBy('dateBoughtIn');
         }
 
-        return $query->get();
+        $products = $query->get();
+
+        $minPricesByType = $products
+            ->groupBy(fn (Product $product) => (int) $product->productTypeId)
+            ->map(fn (Collection $rows): float => (float) $rows->min('price'));
+
+        /** @var EloquentCollection $uniqueProducts */
+        $uniqueProducts = $products
+            ->unique(fn (Product $product) => (int) $product->productTypeId)
+            ->values();
+
+        $uniqueProducts->each(function (Product $product) use ($minPricesByType): void {
+            $product->setAttribute('displayPrice', (float) ($minPricesByType->get((int) $product->productTypeId) ?? $product->price));
+        });
+
+        return $uniqueProducts;
     }
 
     #[Computed]
@@ -355,7 +382,14 @@ class Index extends Component
         return UserProduct::query()
             ->join('users', 'users.userId', '=', 'user_products.userId')
             ->join('products', 'products.productId', '=', 'user_products.productId')
-            ->leftJoin('farms', 'farms.userId', '=', 'users.userId')
+            ->leftJoinSub(
+                DB::table('farms as farms_source')
+                    ->select('farms_source.userId', DB::raw('MIN(farms_source.farmId) as farmId'))
+                    ->groupBy('farms_source.userId'),
+                'farm_pick',
+                fn ($join) => $join->on('farm_pick.userId', '=', 'users.userId')
+            )
+            ->leftJoin('farms', 'farms.farmId', '=', 'farm_pick.farmId')
             ->where('products.productTypeId', $selectedProduct->productTypeId)
             ->where('products.wareHouseId', $selectedProduct->wareHouseId)
             ->where('user_products.isPurchase', false)
@@ -373,18 +407,41 @@ class Index extends Component
             ->selectRaw('MIN(products.dateBoughtIn) as earliestArrival')
             ->selectRaw('MIN(products.price) as unitPrice')
             ->get()
-            ->map(function ($row) {
+            ->map(function ($row) use ($selectedProduct) {
+                $availableStock = (int) $row->availableStock;
+                $inCart = (int) collect($this->cart)
+                    ->filter(function (array $line) use ($selectedProduct, $row): bool {
+                        return (int) ($line['farmerId'] ?? 0) === (int) $row->farmerId
+                            && (int) ($line['productTypeId'] ?? 0) === (int) $selectedProduct->productTypeId
+                            && (int) ($line['wareHouseId'] ?? 0) === (int) $selectedProduct->wareHouseId;
+                    })
+                    ->sum(fn (array $line): int => (int) ($line['quantity'] ?? 0));
+                $remainingStock = max(0, $availableStock - $inCart);
+
                 return [
                     'farmerId' => (int) $row->farmerId,
                     'farmerName' => (string) $row->farmerName,
                     'farmName' => $row->farmName ? (string) $row->farmName : null,
                     'farmDescription' => $row->farmDescription ? (string) $row->farmDescription : null,
                     'farmImage' => $row->farmImage ? (string) $row->farmImage : null,
-                    'availableStock' => (int) $row->availableStock,
+                    'availableStock' => $availableStock,
+                    'cartQuantity' => $inCart,
+                    'remainingStock' => $remainingStock,
                     'earliestArrival' => $row->earliestArrival,
                     'unitPrice' => (float) ($row->unitPrice ?? 0),
                 ];
             });
+    }
+
+    public function selectedProductDisplayPrice(): float
+    {
+        $offerPrice = (float) ($this->farmerOffers->min('unitPrice') ?? 0);
+
+        if ($offerPrice > 0) {
+            return $offerPrice;
+        }
+
+        return (float) ($this->selectedProduct?->price ?? 0);
     }
 
     public function addToCart(int $farmerId): void
@@ -428,7 +485,7 @@ class Index extends Component
             return;
         }
 
-        $quantityKey = $this->quantityKey((int) $this->selectedProductId, $farmerId);
+        $quantityKey = $this->quantityKey((int) $selectedProduct->productId, $farmerId);
         $requestedQuantity = max(1, (int) ($this->quantities[$quantityKey] ?? 1));
         $cartKey = $this->cartKey((int) $selectedProduct->wareHouseId, (int) $selectedProduct->productTypeId, $farmerId);
         $alreadyInCart = (int) ($this->cart[$cartKey]['quantity'] ?? 0);
@@ -660,6 +717,7 @@ class Index extends Component
 
     private function storeCart(): void
     {
+        $this->cart = $this->mergeCartLines($this->cart);
         Session::put('shop.cart', $this->cart);
     }
 
@@ -680,6 +738,12 @@ class Index extends Component
 
         if ($this->selectedProductId && ! $this->selectedProduct) {
             $this->selectedProductId = null;
+        }
+
+        if ($this->selectedProductId && $this->farmerOffers->isEmpty()) {
+            $this->selectedProductId = null;
+            $this->quantities = [];
+            $this->expandedFarmerInfo = [];
         }
     }
 
@@ -713,6 +777,8 @@ class Index extends Component
             return;
         }
 
+        $this->cart = $this->mergeCartLines($this->cart);
+
         $bulkStockMap = $this->availableStockMapForCartLines($this->cart);
 
         $updatedCart = [];
@@ -745,6 +811,72 @@ class Index extends Component
         if ($cartChanged && $notify) {
             $this->successMessage = 'Cart quantities were updated to match current stock.';
         }
+    }
+
+    /**
+     * @param array<string, array<string, int|string|float|null>> $cartLines
+     * @return array<string, array<string, int|string|float|null>>
+     */
+    private function mergeCartLines(array $cartLines): array
+    {
+        if (empty($cartLines)) {
+            return [];
+        }
+
+        $productIds = collect($cartLines)
+            ->map(fn (array $line): int => (int) ($line['productId'] ?? 0))
+            ->filter(fn (int $id): bool => $id > 0)
+            ->unique()
+            ->values();
+
+        $productsById = Product::query()
+            ->whereIn('productId', $productIds)
+            ->get(['productId', 'productTypeId', 'wareHouseId'])
+            ->keyBy('productId');
+
+        $merged = [];
+
+        foreach ($cartLines as $originalKey => $line) {
+            $normalizedKey = $this->normalizedCartKeyForLine($line, $productsById) ?? $originalKey;
+            $quantity = max(1, (int) ($line['quantity'] ?? 1));
+
+            if (isset($merged[$normalizedKey])) {
+                $merged[$normalizedKey]['quantity'] = (int) ($merged[$normalizedKey]['quantity'] ?? 1) + $quantity;
+                continue;
+            }
+
+            $line['quantity'] = $quantity;
+            $merged[$normalizedKey] = $line;
+        }
+
+        return $merged;
+    }
+
+    /**
+     * @param array<string, int|string|float|null> $line
+     */
+    private function normalizedCartKeyForLine(array &$line, EloquentCollection $productsById): ?string
+    {
+        $farmerId = (int) ($line['farmerId'] ?? 0);
+        $productTypeId = (int) ($line['productTypeId'] ?? 0);
+        $warehouseId = (int) ($line['wareHouseId'] ?? 0);
+
+        if (($productTypeId <= 0 || $warehouseId <= 0) && (int) ($line['productId'] ?? 0) > 0) {
+            $product = $productsById->get((int) $line['productId']);
+
+            if ($product) {
+                $productTypeId = (int) $product->productTypeId;
+                $warehouseId = (int) $product->wareHouseId;
+                $line['productTypeId'] = $productTypeId;
+                $line['wareHouseId'] = $warehouseId;
+            }
+        }
+
+        if ($farmerId <= 0 || $productTypeId <= 0 || $warehouseId <= 0) {
+            return null;
+        }
+
+        return $this->cartKey($warehouseId, $productTypeId, $farmerId);
     }
 
     /**

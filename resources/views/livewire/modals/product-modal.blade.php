@@ -45,6 +45,13 @@
                 </div>
 
                 <div>
+                    <label class="block text-sm font-medium mb-1">Image URL / Path</label>
+                    <input wire:model="image" type="text" placeholder="https://... or storage/products/file.jpg"
+                           class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400" />
+                    @error('image') <p class="mt-1 text-red-500 text-xs">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
                     <label class="block text-sm font-medium mb-1">Description</label>
                     <textarea wire:model="description" rows="2"
                               class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400"></textarea>

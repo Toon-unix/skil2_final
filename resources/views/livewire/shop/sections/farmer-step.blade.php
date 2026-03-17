@@ -32,8 +32,8 @@
                         <div class="mt-2 text-xl font-black text-zinc-950 dark:text-white">{{ $this->selectedProduct?->productType?->name ?? 'Product' }}</div>
                     </div>
                     <div class="warehouse-stat-card rounded-2xl p-4">
-                        <div class="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">Base price</div>
-                        <div class="mt-2 text-xl font-black text-zinc-950 dark:text-white">EUR {{ number_format($this->selectedProduct?->price ?? 0, 2) }}</div>
+                        <div class="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">Prijs per artikel</div>
+                        <div class="mt-2 text-xl font-black text-zinc-950 dark:text-white">EUR {{ number_format($this->selectedProductDisplayPrice(), 2) }}</div>
                     </div>
                     <div class="warehouse-stat-card rounded-2xl p-4">
                         <div class="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">Offers</div>
@@ -54,6 +54,13 @@
     @else
         <div class="space-y-4">
             @foreach ($this->farmerOffers as $offer)
+                @php
+                    $cartQty = (int) ($offer['cartQuantity'] ?? 0);
+                    $rawRemaining = array_key_exists('remainingStock', $offer)
+                        ? (int) ($offer['remainingStock'] ?? 0)
+                        : ((int) ($offer['availableStock'] ?? 0) - $cartQty);
+                    $canAdd = max(0, $rawRemaining);
+                @endphp
                 <div class="shop-farmer-card premium-farmer-row rounded-[1.75rem] border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900">
                     <div class="grid gap-4 xl:grid-cols-[1.3fr_.8fr_.9fr_1fr_auto] xl:items-center">
                         <div class="flex items-center gap-4">
@@ -78,6 +85,9 @@
                         <div class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 dark:border-emerald-800/50 dark:bg-emerald-950/30">
                             <div class="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-300">Available stock</div>
                             <div class="mt-2 text-3xl font-black text-emerald-800 dark:text-emerald-200">{{ $offer['availableStock'] }}</div>
+                            <div class="mt-1 text-xs text-emerald-700 dark:text-emerald-300">
+                                In cart: {{ $cartQty }} • Can add: {{ $canAdd }}
+                            </div>
                         </div>
 
                         <div class="rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 dark:border-zinc-700 dark:bg-zinc-800/70">
@@ -97,17 +107,24 @@
                                 <input
                                     type="number"
                                     min="1"
-                                    max="{{ $offer['availableStock'] }}"
-                                    value="{{ max(1, min($offer['availableStock'], (int) ($quantities[$selectedProductId.'-'.$offer['farmerId']] ?? 1))) }}"
-                                    wire:change="setQuantity({{ $selectedProductId }}, {{ $offer['farmerId'] }}, {{ $offer['availableStock'] }}, $event.target.value)"
+                                    max="{{ max(1, $canAdd) }}"
+                                    value="{{ max(1, min(max(1, $canAdd), (int) ($quantities[$selectedProductId.'-'.$offer['farmerId']] ?? 1))) }}"
+                                    wire:change="setQuantity({{ $selectedProductId }}, {{ $offer['farmerId'] }}, {{ max(1, $canAdd) }}, $event.target.value)"
                                     class="quantity-input"
                                 >
-                                <button type="button" wire:click="increaseQuantity({{ $selectedProductId }}, {{ $offer['farmerId'] }}, {{ $offer['availableStock'] }})" class="quantity-stepper">+</button>
+                                <button type="button" wire:click="increaseQuantity({{ $selectedProductId }}, {{ $offer['farmerId'] }}, {{ max(1, $canAdd) }})" class="quantity-stepper">+</button>
                             </div>
                         </div>
 
                         <div class="flex justify-end xl:justify-start">
-                            <button type="button" wire:click="addToCart({{ $offer['farmerId'] }})" class="shop-cta-button w-full justify-center xl:w-auto">Add to cart</button>
+                            <button
+                                type="button"
+                                wire:click="addToCart({{ $offer['farmerId'] }})"
+                                @disabled($canAdd <= 0)
+                                class="shop-cta-button w-full justify-center disabled:cursor-not-allowed disabled:opacity-50 xl:w-auto"
+                            >
+                                {{ ($canAdd <= 0) ? 'Out of stock' : 'Add to cart' }}
+                            </button>
                         </div>
                     </div>
 

@@ -27,7 +27,32 @@ class Product extends Model
 
     public function getImageUrlAttribute(): ?string
     {
-        $image = (string) ($this->attributes['image'] ?? '');
+        $productImage = $this->resolveImagePathToUrl($this->attributes['image'] ?? null);
+
+        if ($productImage !== null) {
+            return $productImage;
+        }
+
+        $typeImagePath = null;
+
+        if ($this->relationLoaded('productType')) {
+            $typeImagePath = $this->productType?->image;
+        } elseif ((int) ($this->attributes['productTypeId'] ?? 0) > 0) {
+            $typeImagePath = $this->productType()->value('image');
+        }
+
+        $typeImage = $this->resolveImagePathToUrl($typeImagePath);
+
+        if ($typeImage !== null) {
+            return $typeImage;
+        }
+
+        return asset('images/product-placeholder.svg');
+    }
+
+    private function resolveImagePathToUrl(mixed $image): ?string
+    {
+        $image = trim((string) ($image ?? ''));
 
         if ($image === '') {
             return null;

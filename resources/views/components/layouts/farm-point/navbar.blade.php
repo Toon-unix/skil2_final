@@ -18,7 +18,6 @@
     @auth
         <flux:navlist variant="outline">
             <flux:navlist.item icon="shopping-bag" href="{{ route('shop.index') }}">Shop</flux:navlist.item>
-            <flux:navlist.item icon="home" href="{{ route('dashboard') }}">Dashboard</flux:navlist.item>
         </flux:navlist>
         {{-- only visible for site administartors --}}
         @if (auth()->user()->isAdmin)

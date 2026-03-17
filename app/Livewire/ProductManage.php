@@ -20,6 +20,7 @@ class ProductManage extends Component
     public ?int $viewingId = null;
 
     public string $price = '';
+    public string $image = '';
     public string $description = '';
     public string $dateBoughtIn = '';
     public string $expiryDate = '';
@@ -76,6 +77,7 @@ class ProductManage extends Component
         $product = Product::findOrFail($id);
         $this->editingId = $id;
         $this->price = (string) $product->price;
+        $this->image = (string) ($product->image ?? '');
         $this->description = $product->description ?? '';
         $this->dateBoughtIn = $product->dateBoughtIn ? date('Y-m-d\TH:i', strtotime($product->dateBoughtIn)) : '';
         $this->expiryDate = $product->expiryDate ?? '';
@@ -88,6 +90,7 @@ class ProductManage extends Component
     {
         $this->validate([
             'price'         => 'required|numeric|min:0',
+            'image'         => 'nullable|string|max:2048',
             'description'   => 'nullable|string',
             'dateBoughtIn'  => 'nullable|date',
             'expiryDate'    => 'nullable|date',
@@ -97,6 +100,7 @@ class ProductManage extends Component
 
         $payload = [
             'price'         => $this->price,
+            'image'         => $this->image ?: null,
             'description'   => $this->description ?: null,
             'dateBoughtIn'  => $this->dateBoughtIn ?: null,
             'expiryDate'    => $this->expiryDate ?: null,
@@ -125,7 +129,7 @@ class ProductManage extends Component
     private function resetForm(): void
     {
         $this->editingId = null;
-        $this->price = $this->description = $this->dateBoughtIn = $this->expiryDate = $this->productTypeId = $this->wareHouseId = '';
+        $this->price = $this->image = $this->description = $this->dateBoughtIn = $this->expiryDate = $this->productTypeId = $this->wareHouseId = '';
         $this->resetValidation();
     }
 
