@@ -1,3 +1,3 @@
-<x-layouts.farmPoint :title="$title ?? null">
+<x-layouts.farm-point :title="$title ?? null">
     {{ $slot }}
-</x-layouts.farmPoint>
+</x-layouts.farm-point>
