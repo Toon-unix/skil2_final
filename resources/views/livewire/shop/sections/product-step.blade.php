@@ -58,7 +58,7 @@
     @else
         <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             @foreach ($this->products as $product)
-                <div class="shop-choice-card product-card overflow-hidden rounded-[1.75rem] border {{ (int) $selectedProductId === (int) $product->productId ? 'border-cyan-500 ring-2 ring-cyan-200 dark:border-cyan-400 dark:ring-cyan-900/60' : 'border-zinc-200 dark:border-zinc-700' }}">
+                <div class="relative z-0 shop-choice-card product-card overflow-hidden rounded-[1.75rem] border {{ (int) $selectedProductId === (int) $product->productId ? 'border-cyan-500 ring-2 ring-cyan-200 dark:border-cyan-400 dark:ring-cyan-900/60' : 'border-zinc-200 dark:border-zinc-700' }}">
                     <div class="product-showcase relative flex h-56 items-center justify-center overflow-hidden px-6 text-zinc-900 dark:text-white">
                         @if ($product->image_url)
                             <img src="{{ $product->image_url }}" alt="{{ $product->productType?->name ?? 'Product image' }}" class="h-full w-full object-cover">
@@ -79,11 +79,7 @@
                             <p class="mt-2 min-h-12 text-sm leading-6 text-zinc-600 dark:text-zinc-300">{{ $product->description ?: 'Fresh inventory prepared for fast ordering and direct farmer sourcing.' }}</p>
                         </div>
 
-                        <div class="flex items-center justify-between gap-3">
-                            <div>
-                                <div class="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">Prijs per artikel</div>
-                                <div class="mt-1 text-2xl font-black text-zinc-950 dark:text-white">EUR {{ number_format((float) ($product->displayPrice ?? $product->price), 2) }}</div>
-                            </div>
+                        <div class="flex items-center justify-end">
                             <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">Ready to order</span>
                         </div>
 

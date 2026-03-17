@@ -32,8 +32,8 @@
                         <div class="mt-2 text-xl font-black text-zinc-950 dark:text-white">{{ $this->selectedProduct?->productType?->name ?? 'Product' }}</div>
                     </div>
                     <div class="warehouse-stat-card rounded-2xl p-4">
-                        <div class="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">Prijs per artikel</div>
-                        <div class="mt-2 text-xl font-black text-zinc-950 dark:text-white">EUR {{ number_format($this->selectedProductDisplayPrice(), 2) }}</div>
+                        <div class="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">Warehouse</div>
+                        <div class="mt-2 text-xl font-black text-zinc-950 dark:text-white">{{ $this->selectedWarehouse?->name ?? 'Selected warehouse' }}</div>
                     </div>
                     <div class="warehouse-stat-card rounded-2xl p-4">
                         <div class="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">Offers</div>
@@ -61,7 +61,7 @@
                         : ((int) ($offer['availableStock'] ?? 0) - $cartQty);
                     $canAdd = max(0, $rawRemaining);
                 @endphp
-                <div class="shop-farmer-card premium-farmer-row rounded-[1.75rem] border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900">
+                <div class="relative z-0 shop-farmer-card premium-farmer-row rounded-[1.75rem] border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900">
                     <div class="grid gap-4 xl:grid-cols-[1.3fr_.8fr_.9fr_1fr_auto] xl:items-center">
                         <div class="flex items-center gap-4">
                             <div class="farmer-avatar flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-800">
@@ -75,6 +75,9 @@
                             <div>
                                 <div class="text-lg font-black tracking-tight text-zinc-950 dark:text-white">{{ $offer['farmerName'] }}</div>
                                 <div class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{{ $offer['farmName'] ?? 'Independent farm' }}</div>
+                                <div class="mt-2 text-sm font-semibold text-zinc-700 dark:text-zinc-200">
+                                    Prijs per artikel: <span class="font-black text-zinc-950 dark:text-white">EUR {{ number_format((float) ($offer['unitPrice'] ?? 0), 2) }}</span>
+                                </div>
                                 <button type="button" wire:click="toggleFarmerInfo({{ $offer['farmerId'] }})" class="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 transition hover:text-emerald-800 dark:text-emerald-300 dark:hover:text-emerald-200">
                                     <flux:icon.sparkles class="h-4 w-4" />
                                     Farm details

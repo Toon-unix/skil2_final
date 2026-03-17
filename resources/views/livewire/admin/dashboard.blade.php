@@ -103,15 +103,35 @@
     </div>
 
     {{-- ── Revenue trend chart (full width) ───────────────────────── --}}
-    <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-800/60">
+    <div x-data="{ showRevenueChart: true }" class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-800/60">
         <div class="mb-4 flex items-center justify-between">
             <div>
                 <h3 class="font-bold text-zinc-950 dark:text-white">Revenue Trend</h3>
                 <p class="text-xs text-zinc-400 dark:text-zinc-500">Last 30 days · EUR</p>
             </div>
+            <button
+                type="button"
+                x-show="showRevenueChart"
+                x-on:click="showRevenueChart = false"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 text-zinc-600 transition hover:border-zinc-500 hover:text-zinc-900 dark:border-zinc-600 dark:text-zinc-300 dark:hover:text-zinc-100"
+                aria-label="Close revenue chart"
+            >
+                <flux:icon.x-mark class="h-5 w-5" />
+            </button>
+            <button
+                type="button"
+                x-show="!showRevenueChart"
+                x-on:click="showRevenueChart = true"
+                class="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-3 py-1.5 text-xs font-semibold text-zinc-700 transition hover:border-zinc-500 hover:text-zinc-900 dark:border-zinc-600 dark:text-zinc-200 dark:hover:text-white"
+            >
+                Show chart
+            </button>
         </div>
-        <div class="h-64">
+        <div x-show="showRevenueChart" class="h-64" x-transition>
             <canvas id="fp-revenue-chart"></canvas>
+        </div>
+        <div x-show="!showRevenueChart" x-transition class="rounded-xl border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-500 dark:border-zinc-600 dark:text-zinc-400">
+            Revenue chart hidden.
         </div>
     </div>
 
@@ -119,15 +139,36 @@
     <div class="grid gap-4 lg:grid-cols-2">
 
         {{-- Doughnut: sales by product type --}}
-        <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-800/60">
+        <div x-data="{ showTypeChart: true }" class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-800/60">
             <div class="mb-4">
-                <h3 class="font-bold text-zinc-950 dark:text-white">Sales by Product Type</h3>
-                <p class="text-xs text-zinc-400 dark:text-zinc-500">Units sold per category</p>
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-bold text-zinc-950 dark:text-white">Sales by Product Type</h3>
+                        <p class="text-xs text-zinc-400 dark:text-zinc-500">Units sold per category</p>
+                    </div>
+                    <button
+                        type="button"
+                        x-show="showTypeChart"
+                        x-on:click="showTypeChart = false"
+                        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 text-zinc-600 transition hover:border-zinc-500 hover:text-zinc-900 dark:border-zinc-600 dark:text-zinc-300 dark:hover:text-zinc-100"
+                        aria-label="Close product type chart"
+                    >
+                        <flux:icon.x-mark class="h-5 w-5" />
+                    </button>
+                    <button
+                        type="button"
+                        x-show="!showTypeChart"
+                        x-on:click="showTypeChart = true"
+                        class="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-3 py-1.5 text-xs font-semibold text-zinc-700 transition hover:border-zinc-500 hover:text-zinc-900 dark:border-zinc-600 dark:text-zinc-200 dark:hover:text-white"
+                    >
+                        Show chart
+                    </button>
+                </div>
             </div>
             @if ($salesByType->isEmpty())
                 <div class="flex h-48 items-center justify-center text-sm text-zinc-400">No sales yet</div>
             @else
-                <div class="flex items-center gap-4">
+                <div x-show="showTypeChart" x-transition class="flex items-center gap-4">
                     <div class="h-56 w-56 shrink-0">
                         <canvas id="fp-type-chart"></canvas>
                     </div>
@@ -139,6 +180,9 @@
                             </li>
                         @endforeach
                     </ul>
+                </div>
+                <div x-show="!showTypeChart" x-transition class="rounded-xl border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-500 dark:border-zinc-600 dark:text-zinc-400">
+                    Product type chart hidden.
                 </div>
             @endif
         </div>
