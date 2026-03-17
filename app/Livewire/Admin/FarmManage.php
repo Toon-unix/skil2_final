@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Livewire;
+namespace App\Livewire\Admin;
 
-use App\Models\Warehouse;
+use App\Models\Farm;
+use App\Models\User;
 use Livewire\Component;
 
-class WarehouseManage extends Component
+class FarmManage extends Component
 {
     public string $search = '';
     public int $perPage = 15;
@@ -19,7 +20,8 @@ class WarehouseManage extends Component
 
     public string $name = '';
     public string $description = '';
-    public string $location = '';
+    public string $image = '';
+    public string $userId = '';
 
     public function updatingSearch(): void { $this->perPage = 15; }
 
@@ -55,7 +57,7 @@ class WarehouseManage extends Component
     public function deleteFromView(): void
     {
         if ($this->viewingId) {
-            Warehouse::findOrFail($this->viewingId)->delete();
+            Farm::findOrFail($this->viewingId)->delete();
             $this->closeViewModal();
         }
     }
@@ -68,11 +70,12 @@ class WarehouseManage extends Component
 
     public function openEdit(int $id): void
     {
-        $warehouse = Warehouse::findOrFail($id);
+        $farm = Farm::findOrFail($id);
         $this->editingId = $id;
-        $this->name = $warehouse->name;
-        $this->description = $warehouse->description ?? '';
-        $this->location = $warehouse->location ?? '';
+        $this->name = $farm->name;
+        $this->description = $farm->description ?? '';
+        $this->image = $farm->image ?? '';
+        $this->userId = (string) $farm->userId;
         $this->showModal = true;
     }
 
@@ -81,18 +84,20 @@ class WarehouseManage extends Component
         $this->validate([
             'name'        => 'required|string|max:255',
             'description' => 'nullable|string',
-            'location'    => 'nullable|string|max:255',
+            'image'       => 'nullable|string|max:255',
+            'userId'      => 'required|exists:users,userId',
         ]);
 
         $payload = [
             'name'        => $this->name,
             'description' => $this->description ?: null,
-            'location'    => $this->location ?: null,
+            'image'       => $this->image ?: null,
+            'userId'      => $this->userId,
         ];
 
         $this->editingId
-            ? Warehouse::findOrFail($this->editingId)->update($payload)
-            : Warehouse::create($payload);
+            ? Farm::findOrFail($this->editingId)->update($payload)
+            : Farm::create($payload);
 
         $this->closeModal();
     }
@@ -105,31 +110,38 @@ class WarehouseManage extends Component
 
     public function delete(int $id): void
     {
-        Warehouse::findOrFail($id)->delete();
+        Farm::findOrFail($id)->delete();
     }
 
     private function resetForm(): void
     {
         $this->editingId = null;
-        $this->name = $this->description = $this->location = '';
+        $this->name = $this->description = $this->image = $this->userId = '';
         $this->resetValidation();
     }
 
     public function render()
     {
-        $query = Warehouse::where(function ($q) {
-            $q->where('name', 'like', "%{$this->search}%")
-              ->orWhere('location', 'like', "%{$this->search}%");
-        })->orderBy($this->sortBy, $this->sortDir);
+        $query = Farm::with('user')->where('name', 'like', "%{$this->search}%");
+
+        if ($this->sortBy === 'owner') {
+            $query->leftJoin('users', 'farms.userId', '=', 'users.userId')
+                  ->orderBy('users.userName', $this->sortDir)
+                  ->select('farms.*');
+        } else {
+            $query->orderBy($this->sortBy, $this->sortDir);
+        }
 
         $total = $query->count();
-        $warehouses = $query->take($this->perPage)->get();
-        $viewingWarehouse = $this->viewingId ? Warehouse::find($this->viewingId) : null;
+        $farms = $query->take($this->perPage)->get();
+        $viewingFarm = $this->viewingId ? Farm::with('user')->find($this->viewingId) : null;
+        $users = User::orderBy('userName')->get();
 
-        return view('livewire.warehouse-manage', [
-            'warehouses'       => $warehouses,
-            'hasMore'          => $total > $this->perPage,
-            'viewingWarehouse' => $viewingWarehouse,
-        ])->layout('layouts.app', ['title' => 'Warehouses']);
+        return view('livewire.admin.farm-manage', [
+            'farms'       => $farms,
+            'hasMore'     => $total > $this->perPage,
+            'users'       => $users,
+            'viewingFarm' => $viewingFarm,
+        ])->layout('layouts.app', ['title' => 'Farms']);
     }
 }

@@ -19,7 +19,7 @@ class UserSeeder extends Seeder
             'isAdmin' => true,
             'isFarmer' => false,
             'phoneNumber' => '0123456789',
-            'userNameTelegram' => 'random',
+            'userNameTelegram' => '@admin_farmpoint',
         ]);
 
         // Seller / Farmer user
@@ -29,8 +29,8 @@ class UserSeeder extends Seeder
             'password' => null,
             'isAdmin' => false,
             'isFarmer' => true,
-            'phoneNumber' => null,
-            'userNameTelegram' => 'MauritsGroen',
+            'phoneNumber' => '0123456788',
+            'userNameTelegram' => '@seller_farmpoint',
         ]);
 
         User::create([
@@ -40,7 +40,7 @@ class UserSeeder extends Seeder
             'isAdmin' => false,
             'isFarmer' => false,
             'phoneNumber' => '0123456788',
-            'userNameTelegram' => 'random3',
+            'userNameTelegram' => null,
         ]);
 
         // Normal users (not admin and not seller)

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Livewire;
+namespace App\Livewire\Admin;
 
 use App\Models\Product;
 use App\Models\ProductType;
@@ -137,7 +137,7 @@ class ProductManage extends Component
             ->where(function ($q) use ($search) {
                 $q->whereHas('productType', fn ($q) => $q->where('name', 'like', "%{$search}%"))
                     ->orWhereHas('warehouse', fn ($q) => $q->where('name', 'like', "%{$search}%"))
-                    ->orWhere('description', 'like', "%{$search}%");
+                    ->orWhere('products.description', 'like', "%{$search}%");
             });
 
         if ($this->sortBy === 'type') {
@@ -154,7 +154,7 @@ class ProductManage extends Component
         $products = $query->take($this->perPage)->get();
         $viewingProduct = $this->viewingId ? Product::with(['productType', 'warehouse'])->find($this->viewingId) : null;
 
-        return view('livewire.product-manage', [
+        return view('livewire.admin.product-manage', [
             'products'       => $products,
             'hasMore'        => $total > $this->perPage,
             'productTypes'   => ProductType::orderBy('name')->get(),

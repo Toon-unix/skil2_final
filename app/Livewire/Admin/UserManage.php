@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Livewire;
+namespace App\Livewire\Admin;
 
 use App\Models\User;
 use Livewire\Component;
@@ -18,6 +18,7 @@ class UserManage extends Component
     public ?int $viewingId = null;
 
     public string $userName = '';
+    public string $userNameTelegram = '';
     public string $email = '';
     public string $phoneNumber = '';
     public bool $isAdmin = false;
@@ -74,6 +75,7 @@ class UserManage extends Component
         $user = User::findOrFail($id);
         $this->editingId = $id;
         $this->userName = $user->userName;
+        $this->userNameTelegram = $user->userNameTelegram ?? '';
         $this->email = $user->email;
         $this->phoneNumber = $user->phoneNumber ?? '';
         $this->isAdmin = (bool) $user->isAdmin;
@@ -85,32 +87,38 @@ class UserManage extends Component
     public function save(): void
     {
         $this->validate([
-            'userName'    => 'required|string|max:255',
-            'email'       => 'required|email|max:255|unique:users,email' . ($this->editingId ? ",{$this->editingId},userId" : ''),
-            'phoneNumber' => 'nullable|string|max:20',
-            'isAdmin'     => 'boolean',
-            'isFarmer'    => 'boolean',
-            'password'    => $this->editingId ? 'nullable|string|min:8' : 'required|string|min:8',
+            'userName'         => 'required|string|max:255',
+            'userNameTelegram' => ($this->isFarmer ? 'required' : 'nullable') . '|string|max:255',
+            'email'            => 'nullable|email|max:255|unique:users,email' . ($this->editingId ? ",{$this->editingId},userId" : ''),
+            'phoneNumber'      => 'nullable|string|max:20',
+            'isAdmin'          => 'boolean',
+            'isFarmer'         => 'boolean',
+            'password'         => $this->editingId || $this->isFarmer ? 'nullable|string|min:8' : 'required|string|min:8',
         ]);
 
         if ($this->editingId) {
             $update = [
-                'userName'    => $this->userName,
-                'email'       => $this->email,
-                'phoneNumber' => $this->phoneNumber ?: null,
-                'isAdmin'     => $this->isAdmin,
-                'isFarmer'    => $this->isFarmer,
+                'userName'         => $this->userName,
+                'userNameTelegram' => $this->userNameTelegram ?: null,
+                'email'            => $this->email,
+                'phoneNumber'      => $this->phoneNumber ?: null,
+                'isAdmin'          => $this->isAdmin,
+                'isFarmer'         => $this->isFarmer,
             ];
             if ($this->password) $update['password'] = bcrypt($this->password);
             User::findOrFail($this->editingId)->update($update);
         } else {
+            $password = $this->isFarmer
+                ? ($this->password ?: ($this->userName . $this->userNameTelegram))
+                : $this->password;
             User::create([
-                'userName'    => $this->userName,
-                'email'       => $this->email,
-                'phoneNumber' => $this->phoneNumber ?: null,
-                'isAdmin'     => $this->isAdmin,
-                'isFarmer'    => $this->isFarmer,
-                'password'    => bcrypt($this->password),
+                'userName'         => $this->userName,
+                'userNameTelegram' => $this->userNameTelegram ?: null,
+                'email'            => $this->email,
+                'phoneNumber'      => $this->phoneNumber ?: null,
+                'isAdmin'          => $this->isAdmin,
+                'isFarmer'         => $this->isFarmer,
+                'password'         => bcrypt($password),
             ]);
         }
 
@@ -131,7 +139,7 @@ class UserManage extends Component
     private function resetForm(): void
     {
         $this->editingId = null;
-        $this->userName = $this->email = $this->phoneNumber = $this->password = '';
+        $this->userName = $this->userNameTelegram = $this->email = $this->phoneNumber = $this->password = '';
         $this->isAdmin = $this->isFarmer = false;
         $this->resetValidation();
     }
@@ -145,9 +153,9 @@ class UserManage extends Component
 
         $total = $query->count();
         $users = $query->take($this->perPage)->get();
-        $viewingUser = $this->viewingId ? User::find($this->viewingId) : null;
+        $viewingUser = $this->viewingId ? User::with('farms')->find($this->viewingId) : null;
 
-        return view('livewire.user-manage', [
+        return view('livewire.admin.user-manage', [
             'users'       => $users,
             'hasMore'     => $total > $this->perPage,
             'viewingUser' => $viewingUser,
