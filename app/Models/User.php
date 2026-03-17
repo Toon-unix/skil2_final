@@ -68,6 +68,11 @@ class User extends Authenticatable
         return $this->hasOne(Farm::class, 'userId', 'userId');
     }
 
+    public function farms(): HasMany
+    {
+        return $this->hasMany(Farm::class, 'userId', 'userId');
+    }
+
     public function productOffers(): HasMany
     {
         return $this->hasMany(UserProduct::class, 'userId', 'userId');

@@ -62,6 +62,7 @@
                     $canAdd = max(0, $rawRemaining);
                 @endphp
                 <div class="relative z-0 shop-farmer-card premium-farmer-row rounded-[1.75rem] border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900">
+                <div class="relative z-0 shop-farmer-card premium-farmer-row rounded-[1.75rem] border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900">
                     <div class="grid gap-4 xl:grid-cols-[1.3fr_.8fr_.9fr_1fr_auto] xl:items-center">
                         <div class="flex items-center gap-4">
                             <div class="farmer-avatar flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-800">
