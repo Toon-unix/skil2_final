@@ -17,16 +17,24 @@
     {{-- only visible for authenticated users --}}
     @auth
         <flux:navlist variant="outline">
-            <flux:navlist.item icon="list-bullet" href="{{ route('home') }}">Shop</flux:navlist.item>
+            <flux:navlist.item icon="shopping-bag" href="{{ route('shop.index') }}">Shop</flux:navlist.item>
+            <flux:navlist.item icon="home" href="{{ route('dashboard') }}">Dashboard</flux:navlist.item>
         </flux:navlist>
         {{-- only visible for site administartors --}}
-{{--        @if (auth()->user()->isAdmin)--}}
-{{--            <flux:separator variant="subtle"/>--}}
-{{--            <flux:navlist.group expandable heading="Admin">--}}
-{{--                <flux:navlist.item href="{{ route('home') }}">Manage Users</flux:navlist.item>--}}
-{{--                <flux:navlist.item href="{{ route('home') }}">Manage Products</flux:navlist.item>--}}
-{{--                <flux:navlist.item href="{{ route('home') }}">Manage Warehouse</flux:navlist.item>--}}
-{{--            </flux:navlist.group>--}}
-{{--        @endif--}}
+        @if (auth()->user()->isAdmin)
+            <flux:separator variant="subtle"/>
+            <flux:navlist.group expandable heading="Admin">
+                @if (\Illuminate\Support\Facades\Route::has('admin.manage_users'))
+                    <flux:navlist.item href="{{ route('admin.manage_users') }}">Manage Users</flux:navlist.item>
+                @endif
+                @if (\Illuminate\Support\Facades\Route::has('admin.manage_products'))
+                    <flux:navlist.item href="{{ route('admin.manage_products') }}">Manage Products</flux:navlist.item>
+                @endif
+                @if (\Illuminate\Support\Facades\Route::has('admin.manage_warehouse'))
+                    <flux:navlist.item href="{{ route('admin.manage_warehouse') }}">Manage Warehouse</flux:navlist.item>
+                @endif
+            </flux:navlist.group>
+        @endif
+
     @endauth
 </div>
