@@ -9,6 +9,6 @@ class WareHouseSeeder extends Seeder
 {
     public function run(): void
     {
-        Warehouse::factory(5)->create();
+        Warehouse::factory(2)->create();
     }
 }

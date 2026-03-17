@@ -16,13 +16,14 @@ return new class extends Migration
             $table->id('userId'); // PK
 
             $table->string('userName');
-            $table->string('email')->unique();
-            $table->string('password');
+            $table->string('email')->unique()->nullable();
+            $table->string('password')->nullable();
 
             $table->boolean('isAdmin')->default(false);
             $table->boolean('isFarmer')->default(false);
 
             $table->string('phoneNumber')->nullable();
+            $table->string('userNameTelegram')->nullable();
 
             // Laravel auth features
             $table->timestamp('email_verified_at')->nullable();

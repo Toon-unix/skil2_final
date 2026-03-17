@@ -17,6 +17,7 @@ class UserSeeder extends Seeder
             'isAdmin' => true,
             'isFarmer' => false,
             'phoneNumber' => '0123456789',
+            'userNameTelegram' => 'random',
         ]);
 
         // Seller / Farmer user
@@ -27,6 +28,17 @@ class UserSeeder extends Seeder
             'isAdmin' => false,
             'isFarmer' => true,
             'phoneNumber' => '0123456788',
+            'userNameTelegram' => 'random2',
+        ]);
+
+        User::create([
+            'userName' => 'User',
+            'email' => 'user@example.com',
+            'password' => bcrypt('password'),
+            'isAdmin' => false,
+            'isFarmer' => false,
+            'phoneNumber' => '0123456788',
+            'userNameTelegram' => 'random3',
         ]);
 
         // Normal users (not admin and not seller)
