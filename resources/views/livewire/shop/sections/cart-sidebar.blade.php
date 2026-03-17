@@ -1,9 +1,9 @@
 @if ($showCart)
-    <div class="fixed inset-0 z-50" wire:click="closeCart">
+    <div class="fixed inset-0 z-[100]" wire:click="closeCart">
         <div class="absolute inset-0 bg-zinc-900/50 backdrop-blur-[1px]"></div>
     </div>
 
-    <aside class="fixed inset-y-0 right-0 z-50 w-full max-w-xl border-l border-zinc-200 bg-white shadow-2xl dark:border-zinc-700 dark:bg-zinc-900">
+    <aside class="fixed inset-y-0 right-0 z-[110] w-full max-w-xl border-l border-zinc-200 bg-white shadow-2xl dark:border-zinc-700 dark:bg-zinc-900">
         <div class="flex h-full flex-col">
             <div class="border-b border-zinc-200 p-5 dark:border-zinc-700">
                 <div class="flex items-center justify-between gap-3">
@@ -38,8 +38,12 @@
                             <div class="rounded-xl border border-zinc-200 p-3 dark:border-zinc-700">
                                 <div class="flex items-start justify-between gap-3">
                                     <div class="flex items-start gap-3">
-                                        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-sm font-bold text-zinc-900 dark:bg-zinc-800 dark:text-white">
-                                            {{ \Illuminate\Support\Str::limit($item['productType'] ?? 'P', 2, '') }}
+                                        <div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-zinc-100 text-sm font-bold text-zinc-900 dark:bg-zinc-800 dark:text-white">
+                                            @if (! empty($item['productImage']))
+                                                <img src="{{ $item['productImage'] }}" alt="{{ $item['productType'] ?? 'Product' }}" class="h-full w-full object-cover">
+                                            @else
+                                                {{ \Illuminate\Support\Str::limit($item['productType'] ?? 'P', 2, '') }}
+                                            @endif
                                         </div>
                                         <div>
                                             <div class="font-semibold text-zinc-950 dark:text-white">{{ $item['productType'] ?? 'Unknown product' }}</div>

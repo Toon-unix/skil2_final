@@ -25,8 +25,8 @@ class UserSeeder extends Seeder
         // Seller / Farmer user
         User::create([
             'userName' => 'Seller',
-            'email' => 'seller@example.com',
-            'password' => bcrypt('password'),
+            'email' => null,
+            'password' => null,
             'isAdmin' => false,
             'isFarmer' => true,
             'phoneNumber' => '0123456788',
@@ -44,15 +44,18 @@ class UserSeeder extends Seeder
         ]);
 
         // Normal users (not admin and not seller)
-        User::factory(15)->create([
+        User::factory(2)->create([
             'isAdmin' => false,
             'isFarmer' => false,
         ]);
 
         // Random farmers
-        User::factory(5)->create([
+        User::factory(2)->create([
+            'email' => null,
+            'password' => null,
             'isAdmin' => false,
             'isFarmer' => true,
+            'phoneNumber' => null,
         ]);
     }
 }

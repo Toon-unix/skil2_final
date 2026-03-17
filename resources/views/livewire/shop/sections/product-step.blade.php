@@ -60,13 +60,17 @@
             @foreach ($this->products as $product)
                 <div class="shop-choice-card product-card overflow-hidden rounded-[1.75rem] border {{ (int) $selectedProductId === (int) $product->productId ? 'border-cyan-500 ring-2 ring-cyan-200 dark:border-cyan-400 dark:ring-cyan-900/60' : 'border-zinc-200 dark:border-zinc-700' }}">
                     <div class="product-showcase relative flex h-56 items-center justify-center overflow-hidden px-6 text-zinc-900 dark:text-white">
-                        <div class="product-orb"></div>
-                        <div class="relative z-10 text-center">
-                            <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-[1.5rem] bg-white/85 shadow-lg dark:bg-zinc-900/85">
-                                <span class="text-2xl font-black tracking-tight">{{ \Illuminate\Support\Str::limit($product->productType?->name ?? 'P', 2, '') }}</span>
+                        @if ($product->image_url)
+                            <img src="{{ $product->image_url }}" alt="{{ $product->productType?->name ?? 'Product image' }}" class="h-full w-full object-cover">
+                        @else
+                            <div class="product-orb"></div>
+                            <div class="relative z-10 text-center">
+                                <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-[1.5rem] bg-white/85 shadow-lg dark:bg-zinc-900/85">
+                                    <span class="text-2xl font-black tracking-tight">{{ \Illuminate\Support\Str::limit($product->productType?->name ?? 'P', 2, '') }}</span>
+                                </div>
+                                <div class="mt-4 text-xs font-semibold uppercase tracking-[0.28em] text-zinc-600 dark:text-zinc-300">{{ $product->productType?->name ?? 'Unknown type' }}</div>
                             </div>
-                            <div class="mt-4 text-xs font-semibold uppercase tracking-[0.28em] text-zinc-600 dark:text-zinc-300">{{ $product->productType?->name ?? 'Unknown type' }}</div>
-                        </div>
+                        @endif
                     </div>
 
                     <div class="space-y-4 p-5">
