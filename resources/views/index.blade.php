@@ -66,15 +66,6 @@
                     fresh vegetables directly from local farms.
                 </p>
 
-                <div class="mt-8 flex gap-4 flex-wrap">
-                    <a href="#" class="bg-white text-green-700 px-6 py-3 rounded-lg font-semibold hover:bg-green-100 transition">
-                        Browse Fresh Produce
-                    </a>
-
-                    <a href="#" class="border border-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition">
-                        Learn how it works
-                    </a>
-                </div>
             </div>
 
             <div class="bg-green-600 h-80 rounded-2xl flex items-center justify-center shadow-inner overflow-hidden">
