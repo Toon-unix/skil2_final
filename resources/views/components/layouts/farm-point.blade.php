@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Vinyl Shop {{ isset($title) ? ': ' . strtolower($title) : '' }}</title>
-    <meta name="description" content="{{ $description ?? 'Welcome to the Vinyl Shop' }}">
+    <title>Farm Point {{ isset($title) ? ': ' . strtolower($title) : '' }}</title>
+    <meta name="description" content="{{ $description ?? 'Welcome The Farm Point' }}">
     <x-layouts.farm-point.favicons/>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @fluxAppearance
