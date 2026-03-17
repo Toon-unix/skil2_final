@@ -35,6 +35,5 @@
                 @endif
             </flux:navlist.group>
         @endif
-
     @endauth
 </div>
