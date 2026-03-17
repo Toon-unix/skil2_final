@@ -2,13 +2,17 @@
     <section class="shop-card farmer-banner overflow-hidden rounded-[2rem] border border-zinc-200 bg-white p-6 sm:p-8 dark:border-zinc-700 dark:bg-zinc-900">
         <div class="grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-center">
             <div class="product-banner-visual relative flex min-h-64 items-center justify-center overflow-hidden rounded-[1.75rem] px-6 text-zinc-900 dark:text-white">
-                <div class="product-orb"></div>
-                <div class="relative z-10 text-center">
-                    <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-[1.75rem] bg-white/85 text-3xl font-black shadow-xl dark:bg-zinc-900/85">
-                        {{ \Illuminate\Support\Str::limit($this->selectedProduct?->productType?->name ?? 'P', 2, '') }}
+                @if ($this->selectedProduct?->image_url)
+                    <img src="{{ $this->selectedProduct?->image_url }}" alt="{{ $this->selectedProduct?->productType?->name ?? 'Selected product' }}" class="h-full w-full object-cover">
+                @else
+                    <div class="product-orb"></div>
+                    <div class="relative z-10 text-center">
+                        <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-[1.75rem] bg-white/85 text-3xl font-black shadow-xl dark:bg-zinc-900/85">
+                            {{ \Illuminate\Support\Str::limit($this->selectedProduct?->productType?->name ?? 'P', 2, '') }}
+                        </div>
+                        <div class="mt-4 text-sm font-semibold uppercase tracking-[0.3em] text-zinc-600 dark:text-zinc-300">Selected product</div>
                     </div>
-                    <div class="mt-4 text-sm font-semibold uppercase tracking-[0.3em] text-zinc-600 dark:text-zinc-300">Selected product</div>
-                </div>
+                @endif
             </div>
 
             <div class="space-y-4">

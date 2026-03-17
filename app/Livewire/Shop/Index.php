@@ -66,7 +66,14 @@ class Index extends Component
         }
 
         $this->normalizeSelections();
-        $this->synchronizeCartWithStock();
+        $this->synchronizeCartWithStock(false);
+    }
+
+    public function hydrate(): void
+    {
+        if (! empty($this->cart)) {
+            $this->synchronizeCartWithStock(false);
+        }
     }
 
     public function updatedSelectedWarehouseId(): void
@@ -456,6 +463,7 @@ class Index extends Component
             'wareHouseId' => (int) $selectedProduct->wareHouseId,
             'productType' => $selectedProduct->productType?->name,
             'productDescription' => $selectedProduct->description,
+            'productImage' => $selectedProduct->image_url,
             'unitPrice' => (float) ($offer['unitPrice'] ?? $selectedProduct->price),
             'quantity' => $alreadyInCart + $requestedQuantity,
             'earliestArrival' => $offer['earliestArrival'],
@@ -697,7 +705,7 @@ class Index extends Component
         return (int) $query->count();
     }
 
-    private function synchronizeCartWithStock(): void
+    private function synchronizeCartWithStock(bool $notify = true): void
     {
         if (empty($this->cart)) {
             $this->storeCart();
@@ -705,11 +713,16 @@ class Index extends Component
             return;
         }
 
+        $bulkStockMap = $this->availableStockMapForCartLines($this->cart);
+
         $updatedCart = [];
         $cartChanged = false;
 
         foreach ($this->cart as $cartKey => $line) {
-            $currentStock = $this->availableStockForLine($line);
+            $stockKey = $this->stockMapKeyFromLine($line);
+            $currentStock = $stockKey !== null
+                ? (int) ($bulkStockMap[$stockKey] ?? 0)
+                : $this->availableStockForLine($line);
 
             if ($currentStock <= 0) {
                 $cartChanged = true;
@@ -729,9 +742,82 @@ class Index extends Component
         $this->cart = $updatedCart;
         $this->storeCart();
 
-        if ($cartChanged) {
+        if ($cartChanged && $notify) {
             $this->successMessage = 'Cart quantities were updated to match current stock.';
         }
+    }
+
+    /**
+     * @param array<string, array<string, int|string|float|null>> $cartLines
+     * @return array<string, int>
+     */
+    private function availableStockMapForCartLines(array $cartLines): array
+    {
+        $triples = collect($cartLines)
+            ->map(function (array $line): ?array {
+                $farmerId = (int) ($line['farmerId'] ?? 0);
+                $productTypeId = (int) ($line['productTypeId'] ?? 0);
+                $warehouseId = (int) ($line['wareHouseId'] ?? 0);
+
+                if ($farmerId <= 0 || $productTypeId <= 0 || $warehouseId <= 0) {
+                    return null;
+                }
+
+                return [
+                    'farmerId' => $farmerId,
+                    'productTypeId' => $productTypeId,
+                    'wareHouseId' => $warehouseId,
+                ];
+            })
+            ->filter()
+            ->unique(fn (array $triple) => $triple['farmerId'].'-'.$triple['productTypeId'].'-'.$triple['wareHouseId'])
+            ->values();
+
+        if ($triples->isEmpty()) {
+            return [];
+        }
+
+        $rows = UserProduct::query()
+            ->join('products', 'products.productId', '=', 'user_products.productId')
+            ->where('user_products.isPurchase', false)
+            ->whereNull('user_products.purchaseDate')
+            ->where(function ($query) use ($triples): void {
+                foreach ($triples as $triple) {
+                    $query->orWhere(function ($inner) use ($triple): void {
+                        $inner->where('user_products.userId', $triple['farmerId'])
+                            ->where('products.productTypeId', $triple['productTypeId'])
+                            ->where('products.wareHouseId', $triple['wareHouseId']);
+                    });
+                }
+            })
+            ->groupBy('user_products.userId', 'products.productTypeId', 'products.wareHouseId')
+            ->selectRaw('user_products.userId as farmerId')
+            ->selectRaw('products.productTypeId as productTypeId')
+            ->selectRaw('products.wareHouseId as wareHouseId')
+            ->selectRaw('COUNT(user_products.userProductId) as availableStock')
+            ->get();
+
+        $map = [];
+
+        foreach ($rows as $row) {
+            $key = $row->farmerId.'-'.$row->productTypeId.'-'.$row->wareHouseId;
+            $map[$key] = (int) $row->availableStock;
+        }
+
+        return $map;
+    }
+
+    private function stockMapKeyFromLine(array $line): ?string
+    {
+        $farmerId = (int) ($line['farmerId'] ?? 0);
+        $productTypeId = (int) ($line['productTypeId'] ?? 0);
+        $warehouseId = (int) ($line['wareHouseId'] ?? 0);
+
+        if ($farmerId <= 0 || $productTypeId <= 0 || $warehouseId <= 0) {
+            return null;
+        }
+
+        return $farmerId.'-'.$productTypeId.'-'.$warehouseId;
     }
 
     public function render()
