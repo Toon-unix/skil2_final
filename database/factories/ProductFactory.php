@@ -24,8 +24,8 @@ class ProductFactory extends Factory
             'description' => fake()->sentence(),
             'dateBoughtIn' => fake()->dateTime(),
             'expiryDate' => fake()->dateTimeBetween('+1 month', '+1 year'),
-            'productTypeId' => ProductType::factory(),
-            'wareHouseId' => Warehouse::factory(),
+            'productTypeId' => random_int(1,8),
+            'wareHouseId' => random_int(1,2),
         ];
     }
 }
