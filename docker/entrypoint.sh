@@ -1,17 +1,19 @@
 #!/bin/sh
 set -e
 
-if [ ! -f /var/www/html/.env ] && [ -f /var/www/html/.env.example ]; then
-    cp /var/www/html/.env.example /var/www/html/.env
-fi
+# In Cloud Run and containers, prefer runtime environment variables over .env.example defaults.
+# Copying .env.example can force sqlite/session defaults unexpectedly.
 
-# When running with compose env vars (no .env file), APP_KEY still must be set.
+# Ensure APP_KEY exists. If not provided at runtime, generate an ephemeral one.
 if [ -z "${APP_KEY:-}" ]; then
-    export APP_KEY="base64:$(php -r 'echo base64_encode(random_bytes(32));')"
-fi
+    if [ -f /var/www/html/.env ] && grep -q '^APP_KEY=$' /var/www/html/.env; then
+        php artisan key:generate --force --no-interaction || true
+        export APP_KEY="$(grep '^APP_KEY=' /var/www/html/.env | cut -d '=' -f2-)"
+    fi
 
-if [ -f /var/www/html/.env ] && grep -q '^APP_KEY=$' /var/www/html/.env; then
-    php artisan key:generate --force --no-interaction
+    if [ -z "${APP_KEY:-}" ]; then
+        export APP_KEY="base64:$(php -r 'echo base64_encode(random_bytes(32));')"
+    fi
 fi
 
 if [ "${RUN_MIGRATIONS:-false}" = "true" ]; then
